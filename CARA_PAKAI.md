@@ -24,7 +24,13 @@ Skill Claude Code untuk membuat video reels (9:16, juga 1:1 dan 16:9) untuk bran
 Belum punya Homebrew? Lihat https://brew.sh.
 
 ### Pasang skill
-Jalankan di Terminal:
+**Cara termudah (satu perintah, memasang semua kebutuhan di atas sekaligus):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/digimonsta-ivo/skill-reels-digimotion-v2/main/install.sh | bash
+```
+Panduan langkah demi langkah untuk pemula: [PANDUAN_PENGGUNA_BARU.md](PANDUAN_PENGGUNA_BARU.md).
+
+**Cara manual**, jalankan di Terminal:
 ```bash
 git clone https://github.com/digimonsta-ivo/skill-reels-digimotion-v2 ~/.claude/skills/skill-reels-digimotion
 ```

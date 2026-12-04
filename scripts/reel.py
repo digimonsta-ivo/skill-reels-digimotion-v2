@@ -72,7 +72,7 @@ def setup():
         sh([sys.executable, '-m', 'venv', VENV])
     sh([os.path.join(VENV, 'bin/python'), '-m', 'pip', '-q', 'install', *DEPS])
     chrome = '/Applications/Google Chrome.app'
-    if sys.platform == 'darwin' and not os.path.exists(chrome):
+    if not (sys.platform == 'darwin' and os.path.exists(chrome)):   # tanpa Chrome (atau di Linux): pakai Chromium dari Playwright
         sh([os.path.join(VENV, 'bin/python'), '-m', 'playwright', 'install', 'chromium'])
     print('Siap. venv:', VENV)
 
