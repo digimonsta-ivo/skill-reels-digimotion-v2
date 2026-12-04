@@ -15,6 +15,8 @@ python3 $SK setup                      # sekali per komputer
 python3 $SK update                     # WAJIB di awal tiap sesi: ambil adegan terbaru dari GitHub
 python3 $SK new <folder> --brand <brand.json>
 python3 $SK draft | words VO.mp3       # VO bawaan / VO user
+python3 $SK stock "kata kunci"         # cari & unduh foto stok -> stock/<kata>/sheet.jpg
+python3 $SK removebg IN OUT --kind person|icon   # hapus latar + rapikan + catat sumber
 python3 $SK build                      # bundel brand + adegan, retime VO, musik, SFX
 python3 $SK sheet | stills 3,12 | launch | render | qa
 python3 $SK gallery <folder> --brand <brand.json> [--only a,b]   # lihat adegan dengan warna brand
@@ -41,7 +43,7 @@ python3 $SK check <proyek>/scenes/<nama> | promote <nama> [--share --yes] | cata
 | Motif latar | `"motif": "squares"` (kotak membulat berputar, default) atau **`"logo"`: elemen/simbol logo brand sendiri** (`logo.mark` atau `motif_image`, PNG transparan/SVG) sebagai siluet sangat tipis (opacity .08 gelap / .055 terang, rata-rata lebih tipis karena kilau), **bergerak dinamis** dan komposisinya bergantian per adegan: kawanan logo melayang dengan parallax, potongan raksasa di sudut, gema/riak yang membesar lalu memudar, pola kecil berulang, trio melayang; semuanya diberi kilau yang menyapu pelan dan muncul halus saat adegan mulai. Simbol putih di dalam kotak berwarna: `"motif_mask": "luminance"`. Tidak diputar kecuali `"motif_spin": true` (banyak guideline melarang logo diputar). Lihat `references/visual.md` |
 | Musik | Musik sintetis bawaan, "optimis tapi korporat", bebas royalti |
 | Durasi | **Rekomendasi 60 detik** (naskah sekitar 130-140 kata); rentang yang diterima 45-75 detik (110-150 kata) |
-| Gambar | **Lepasan**: orang/objek berupa PNG transparan yang berdiri bebas di atas latar tema, tanpa bingkai, kartu foto, atau sudut membulat. Latar dihapus langsung oleh Claude di Pixelcut tanpa bertanya (`references/visual.md`) |
+| Gambar | **Lepasan**: orang/objek berupa PNG transparan yang berdiri bebas di atas latar tema, tanpa bingkai, kartu foto, atau sudut membulat. Foto dicari dengan `stock "kata kunci"` dan latarnya dihapus dengan `removebg` (keduanya jalan tanpa browser, di laptop mana pun), tanpa bertanya. Adegan berfoto tidak boleh tersisa gambar contoh `sample/` (`references/visual.md`) |
 | Sumber foto | Ditanya hanya "punya stok gambar sendiri?" (C2). Tidak → langsung pakai stok bawaan (internal: Pixabay, Unsplash, Pexels); jangan sebut "gratis" atau penyedianya ke user. Ya → unggah gambar atau kirim link penyimpanan |
 | Penutup | Logo + CTA + alamat web/akun dari `brand.json` |
 | Format | 1080x1920, 30 fps, H.264, bt709, -14 LUFS |
@@ -79,8 +81,12 @@ Ambil satu pesan utama, 1-2 data, dan satu ajakan. Verifikasi angka (sumber, tah
 - **Adegan khusus (maks. 1-2 per reels)** hanya bila tidak ada adegan pustaka yang cocok: buat `scenes/<nama>/scene.js` + `scene.css` + `meta.json` di folder proyek, ikuti aturan di `CONTRIBUTING.md` (warna hanya lewat variabel, tanpa gambar klien, contoh `sample` dengan cue `"@detik"`). Jalankan `check` sampai LOLOS.
 - Proyek tidak boleh mengedit file engine; `build` selalu menyalin ulang engine dan membundel brand + pustaka.
 
-### 4. Key visual
-Ikuti `references/visual.md` (gambar lepasan, Pixelcut, `cutout`).
+### 4. Key visual (wajib bila ada adegan berfoto)
+Ikuti `references/visual.md`. Ringkasnya, per foto:
+1. Stok user (C2 = Ya) → simpan ke `stock/`. Tidak punya → `stock "kata kunci bahasa Inggris"` lalu lihat `stock/<kata>/sheet.jpg` dan pilih nomornya.
+2. `removebg stock/<kata>/NN.jpg assets/cut_<nama>.png --kind person|icon` (hapus latar + rapikan + catat sumber).
+3. Pasang di `reel.json` (`image`, `imagePos` dari saran `cutout`), cek dengan `stills`.
+Jangan lanjut ke preview dengan gambar contoh `sample/`; bila foto tidak didapat, ganti ke adegan tanpa foto dan beri tahu user. Laporkan sumber dan lisensi foto (`build/sources.txt`) ke user; foto CC BY/BY-SA perlu atribusi di caption.
 
 ### 5-8. VO, build, cek, preview, render
 `words`/`draft` -> `build` -> `sheet`/`stills` (cek sendiri: teks menimpa wajah, keluar area aman, kontras, elemen terlambat) -> `launch` + `preview_start` -> tunggu persetujuan -> `render` -> `qa`.

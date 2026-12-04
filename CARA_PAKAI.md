@@ -111,7 +111,7 @@ Claude bertanya sebelum membuat apa pun, supaya hasil pertama sudah sesuai brand
 | Font | **Bawaan:** Rethink Sans (headline ExtraBold 800, isi Medium 500). **Lainnya:** satu font untuk semua, atau font berbeda untuk headline dan isi (nama Google Font diunduh otomatis, atau file font sendiri beserta lisensinya). Saran: Plus Jakarta Sans + Inter (korporat), Playfair Display + Inter (elegan), Bricolage Grotesque + DM Sans (kreatif), Bebas Neue + Rethink Sans (event/olahraga) |
 | Latar | Tidak flat: gradasi warna brand yang bergerak, tekstur halus |
 | Motif latar | Kotak membulat berputar (bawaan), atau **simbol logo brand** yang bergerak samar: kawanan melayang, riak, potongan besar, pola, trio, dengan kilau |
-| Gambar | Orang/objek tanpa latar (dipotong rapi), dari stok Anda, stok bawaan, atau gambar AI |
+| Gambar | Orang/objek tanpa latar (dipotong rapi), dari stok Anda, stok bawaan, atau gambar AI. Pencarian foto dan hapus latar berjalan di laptop Anda sendiri, tanpa browser atau akun. **Opsional:** kunci API gratis Pexels/Pixabay/Unsplash untuk pilihan foto lebih banyak, simpan di `~/.config/reels-digimotion/keys.json` (`{"pexels": "KUNCI"}`) |
 | Musik | Musik bawaan bebas royalti ("optimis tapi korporat"), atau musik berlisensi milik Anda |
 | Subtitle | Tidak ada; teks di layar berupa judul dan poin singkat |
 
@@ -164,3 +164,4 @@ Animasi otomatis menempel ke kata yang diucapkan, jadi suara diganti pun tidak p
 | Font tidak berubah | nama Google Font salah eja; Claude kembali ke Rethink Sans dan memberi peringatan |
 | `update` gagal: "bukan hasil git clone" | pasang ulang dengan perintah `git clone` di bagian 1 |
 | Berbagi adegan gagal | jalankan `gh auth login` sekali |
+| Video tanpa foto / masih gambar "CONTOH" | minta Claude: "carikan foto dengan stock lalu removebg"; atau kirim foto sendiri. Pilihan foto sedikit → tambahkan kunci API Pexels (lihat bagian 4) |

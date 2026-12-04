@@ -11,15 +11,21 @@ Sumber berurutan: stok milik brand/akun berbayar user (bila ada, intake C2) → 
 - Pilih yang cocok untuk dilepas (lihat kriteria di bawah); sisanya cukup dicatat.
 
 ### Stok bawaan (C2 = Tidak, langsung dipakai tanpa ditanyakan lagi; jangan sebut "gratis" atau nama penyedia ke user)
-| Situs | Cari | Unduh |
-|---|---|---|
-| Pixabay | `https://pixabay.com/id/images/search/<kata kunci>/` | tombol unduh; pilih ukuran ≥1280 px |
-| Unsplash | `https://unsplash.com/s/photos/<kata-kunci>?license=free` (filter gratis, hindari Unsplash+) | `https://images.unsplash.com/photo-<id>?w=1600&q=85&fm=jpg` |
-| Pexels | `https://www.pexels.com/id-id/cari/<kata kunci>/` | `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?w=1600` |
+**Jalur utama, selalu bisa dipakai (tanpa browser, laptop mana pun):**
+```
+python3 $SK stock "indonesian young woman smartphone" --n 12
+```
+- Mengunduh 12 kandidat ke `stock/<kata-kunci>/01.jpg..12.jpg` + `sheet.jpg` bernomor (lisensi + ukuran) + `candidates.json`.
+- Sumber: Pexels/Pixabay/Unsplash bila user punya kunci API (env `PEXELS_API_KEY`, `PIXABAY_API_KEY`, `UNSPLASH_ACCESS_KEY` atau `~/.config/reels-digimotion/keys.json`); selain itu Openverse (tanpa kunci; hanya lisensi yang boleh komersial dan dimodifikasi: CC0, PDM, CC BY, CC BY-SA).
+- **Lihat `sheet.jpg`** (Read), pilih nomor yang memenuhi kriteria di bawah. Tidak ada yang cocok → ganti kata kunci (bahasa Inggris, tambah "isolated", "studio", "white background", "portrait").
+- Foto CC BY / CC BY-SA wajib diberi atribusi: cantumkan nama pembuat + lisensi di caption postingan; sebutkan ke user. Utamakan CC0/PDM/Pexels/Pixabay/Unsplash bila ada.
 
-- Buka halaman pencarian di browser bawaan, ambil URL gambar lewat `read_page`/JavaScript, unduh dengan `curl` ke `stock/`.
+**Jalur tambahan bila browser bawaan aktif (aplikasi desktop):** boleh juga mencari langsung di Pixabay (`https://pixabay.com/id/images/search/<kata kunci>/`), Unsplash (`https://unsplash.com/s/photos/<kata-kunci>?license=free`, hindari Unsplash+), Pexels (`https://www.pexels.com/id-id/cari/<kata kunci>/`): ambil URL gambar lewat `read_page`/JavaScript, unduh dengan `curl` ke `stock/`.
+
 - Kata kunci dalam bahasa Inggris + konteks lokal ("indonesian young woman smartphone", "hijab woman laptop") dan tambahkan "isolated" / "white background" / "studio" agar foto mudah dilepas.
-- Lisensi ketiganya membolehkan pemakaian komersial tanpa atribusi, tetapi: tidak boleh memberi kesan orang di foto mendukung brand secara pribadi, tidak boleh menjual ulang foto mentah, dan merek/logo di foto tetap milik pemiliknya. Catat URL tiap foto di `build/sources.txt`.
+- Lisensi Pexels/Pixabay/Unsplash/CC0 membolehkan pemakaian komersial tanpa atribusi, tetapi: tidak boleh memberi kesan orang di foto mendukung brand secara pribadi, tidak boleh menjual ulang foto mentah, dan merek/logo di foto tetap milik pemiliknya. Sumber tiap foto tercatat otomatis di `build/sources.txt` saat `removebg`.
+
+**Wajib:** adegan yang punya isian `image` (hook, phook, statement, product, services, quote, team, dst.) memakai foto asli yang sudah dilepas, bukan `sample/` (gambar contoh abu-abu bertulisan CONTOH). `build` memberi PERINGATAN bila masih ada `sample/`. Bila foto benar-benar tidak didapat, pilih adegan tanpa foto (grid, hub, stat, steps, timeline, offer, locate, tips) dan beri tahu user.
 
 Foto yang baik untuk dilepas:
 - Satu subjek utama (1-2 orang atau satu produk), tidak bertumpuk dengan orang lain.
@@ -30,21 +36,19 @@ Foto yang baik untuk dilepas:
 
 Hindari: foto grup di bangku/kafe, foto dari atas, siluet, objek yang menyatu dengan latar.
 
-## 2. Hapus latar dengan Pixelcut (otomatis, tanpa bertanya)
-Alat: https://www.pixelcut.ai/background-remover
-
+## 2. Hapus latar (otomatis, tanpa bertanya)
 Keputusan user (2026-12-04): penghapusan latar **tidak perlu ditanyakan**. Claude langsung mengerjakannya untuk semua foto yang akan dipakai (stok bawaan maupun stok milik user).
 
-1. Pakai Claude in Chrome (`file_upload`); browser bawaan tidak bisa mengunggah file lokal. Muat alatnya sekaligus lewat ToolSearch (tabs_context_mcp, tabs_create_mcp, navigate, find, file_upload, computer, javascript_tool).
-2. Buka Pixelcut background remover, cari input file dengan `find`, unggah foto, tunggu hasilnya, lalu unduh PNG (ambil URL gambar hasil lewat `javascript_tool`, atau klik tombol unduh). Simpan sebagai `assets/cut_<nama>.png`.
-3. Ulangi per foto, lalu lanjut ke langkah 3 (rapikan dan cek).
-4. Jangan login, membuat akun, atau membayar atas nama user. Bila Pixelcut meminta login, kuota habis, atau ada CAPTCHA, berhenti untuk foto itu dan pakai cadangan.
-5. Hasil unduhan gratis bisa beresolusi standar; cukup bila subjek tidak lebih besar dari ~1000 px di layar. Sebutkan bila ada yang terlihat pecah.
+**Jalur utama, selalu bisa dipakai (di komputer sendiri, tanpa browser/akun):**
+```
+python3 $SK removebg stock/<kata-kunci>/03.jpg assets/cut_tokoh.png --kind person   # objek/produk: --kind icon
+```
+- Memakai rembg (model isnet; diunduh sekali ~170 MB ke `~/.u2net`), lalu otomatis menjalankan `cutout` (pangkas, buang sisa piksel, saran `imagePos`) dan mencatat sumber ke `build/sources.txt`.
+- Sekitar 10-60 detik per foto di CPU. Cocok untuk latar polos sampai sedang; rambut halus di latar ramai bisa kurang rapi.
 
-**Bila Claude in Chrome tidak terhubung atau Pixelcut gagal:**
-- Untuk preview: potongan lokal sementara (flood-fill dari tepi; berhasil untuk latar putih/polos, gagal untuk latar gradasi/ramai). Tandai jelas sebagai sementara.
-- Beri tahu user satu kali cara menyambungkan Chrome (buka Chrome, login ekstensi Claude), lalu ulangi lewat Pixelcut sebelum render.
-- Cadangan terakhir: `remove_background` Creative Claw (berbayar, sebutkan biayanya).
+**Jalur kualitas lebih tinggi (opsional) bila Claude in Chrome terhubung:** Pixelcut (https://www.pixelcut.ai/background-remover). Muat alat Chrome sekaligus lewat ToolSearch (tabs_context_mcp, tabs_create_mcp, navigate, find, file_upload, computer, javascript_tool); unggah foto dengan `file_upload`, unduh PNG hasil ke `assets/cut_<nama>.png`, lalu `cutout`. Jangan login, membuat akun, atau membayar atas nama user; bila diminta login/kuota habis/CAPTCHA, kembali ke `removebg`.
+
+**Cadangan terakhir:** `remove_background` Creative Claw (berbayar, sebutkan biayanya).
 
 ## 3. Rapikan dan cek
 ```

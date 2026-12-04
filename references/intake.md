@@ -53,7 +53,7 @@ Prinsip urutan sumber gambar: **stok milik brand/akun berbayar user → stok gra
 | # | Pertanyaan | Wajib | Indikator jawaban baik | Jawaban samar → tanya lanjut |
 |---|---|---|---|---|
 | C1 | Apakah Anda akan menambah referensi (video/desain yang ingin ditiru gayanya)? | Opsional | Link/file + bagian yang disukai ("gerak teksnya", "warnanya", "tempo potongannya") | "Yang kayak gini" → "Bagian mana yang ingin diambil, dan apa yang tidak?" |
-| C2 | Punya stok gambar sendiri (foto produk, tim/kantor, ilustrasi, maskot, ikon) atau akun stok berbayar? | Wajib | **Tidak** → langsung pakai stok bawaan skill, tanpa pertanyaan lanjutan. **Ya** → minta salah satu: unggah gambar di chat, atau kirim link penyimpanan (folder server, Google Drive, Dropbox, katalog aset web) | "Ada di drive" → "Mohon kirim link foldernya, atau unggah gambarnya di sini" |
+| C2 | Punya stok gambar sendiri (foto produk, tim/kantor, ilustrasi, maskot, ikon) atau akun stok berbayar? | Wajib | **Tidak** → langsung pakai stok bawaan skill (`stock` + `removebg`, jalan tanpa browser), tanpa pertanyaan lanjutan. **Ya** → minta salah satu: unggah gambar di chat, atau kirim link penyimpanan (folder server, Google Drive, Dropbox, katalog aset web) | "Ada di drive" → "Mohon kirim link foldernya, atau unggah gambarnya di sini" |
 | C4 | Boleh pakai gambar AI? Untuk apa saja (orang, objek, latar)? Ada batasan (tidak boleh wajah realistis, tidak boleh produk palsu)? | Wajib | Ya/tidak + batasan + anggaran kredit | — |
 | C5 | Orang di visual: model asli, karyawan, karakter ilustrasi, atau tanpa orang? Representasi yang diinginkan (usia, hijab, profesi)? | Opsional | Gambaran konkret | "Bebas" → usulkan 2 opsi sesuai audiens B2 |
 | C6 | Ada foto/screenshot produk atau UI yang harus tampil? Versi terbaru? | Opsional | File resolusi tinggi + tanggal versi | Screenshot buram → minta file asli, atau gambar ulang dengan HTML |
@@ -78,7 +78,7 @@ Catatan lisensi (internal; sampaikan ke user hanya bila relevan):
 - **Musik (B11):** Optimis korporat (Recommended) · Tenang/ambient · Energik/upbeat · Pakai musik saya
 - **Durasi (B7):** 60 detik (Recommended) · 45 detik · 75 detik · 30 detik (teaser)
 - **Format (B6):** 9:16 Reels/TikTok (Recommended) · 1:1 feed · 16:9 YouTube/LinkedIn
-- **Stok sendiri (C2):** Tidak · Ya, saya unggah gambarnya · Ya, saya kirim link penyimpanan (server/drive). Jangan menulis "gratis" atau nama penyedia stok di pertanyaan maupun deskripsi pilihan; itu urusan internal skill.
+- **Stok sendiri (C2):** Tidak, carikan foto yang cocok · Ya, saya unggah gambarnya · Ya, saya kirim link penyimpanan (server/drive) · Tanpa foto (ikon & grafis saja). Jangan menulis "gratis" atau nama penyedia stok di pertanyaan maupun deskripsi pilihan; itu urusan internal skill.
 - **Referensi (C1):** Ya, saya kirim link/file · Tidak, ikuti gaya brand
 
 ## Cek sebelum menulis naskah

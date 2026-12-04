@@ -11,6 +11,8 @@
   update                     ambil adegan terbaru dari GitHub (git pull) dan perbarui katalog
   draft                      VO draft gratis (edge-tts; reel.json "voice": "ardi" | "gadis") dari vo.txt, hanya untuk cek timing
   words VO.mp3 [--timings J] hitung waktu tiap kata (timings ElevenLabs, atau whisper bila tanpa --timings)
+  stock "kata kunci" [--n 12]  cari & unduh foto stok berlisensi komersial -> stock/<kata>/01.jpg.. + sheet.jpg (tanpa browser)
+  removebg IN OUT            hapus latar foto di komputer sendiri lalu rapikan (--kind person|icon); sumber dicatat ke build/sources.txt
   cutout IN OUT              rapikan key visual transparan (--kind person|icon)
   build                      retime VO + musik + efek suara -> build/audio.*, siap preview
   launch                     tambah server preview ke .claude/launch.json
@@ -36,7 +38,7 @@ SKILL = os.path.dirname(HERE)
 VENV = os.path.expanduser('~/.cache/skill-reels-digimotion/venv')
 if not os.path.exists(VENV) and os.path.exists(os.path.expanduser('~/.cache/skill-samaalliance-reels/venv/bin/python')):
     VENV = os.path.expanduser('~/.cache/skill-samaalliance-reels/venv')   # pakai ulang venv lama bila sudah ada
-DEPS = ['numpy', 'pillow', 'playwright', 'edge-tts', 'faster-whisper']
+DEPS = ['numpy', 'pillow', 'playwright', 'edge-tts', 'faster-whisper', 'rembg', 'onnxruntime']
 FPS, SR = 30, 48000
 sys.path.insert(0, HERE)
 import library as LIBR
@@ -268,6 +270,9 @@ def retime(R):
 
 
 def build():
+    smp = sorted({f"{sc.get('name') or sc.get('type')}" for sc in reel().get('scenes', []) if 'sample/' in json.dumps(sc)})
+    if smp:
+        print('PERINGATAN: adegan masih memakai gambar contoh sample/:', ', '.join(smp), '- ganti dengan foto asli (stock + removebg) atau adegan tanpa foto.')
     import numpy as np
     import sfx as fxlib
     import music as mus_mod
@@ -500,6 +505,7 @@ if __name__ == '__main__':
     ap.add_argument('--share', action='store_true')
     ap.add_argument('--yes', action='store_true')
     ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--n', type=int, default=12)
     A = ap.parse_args()
     PROJ = os.path.abspath(A.dir)
     if A.cmd == 'setup':
@@ -525,6 +531,24 @@ if __name__ == '__main__':
             os.execv(vp, [vp, os.path.abspath(__file__), *sys.argv[1:]])
         if A.cmd == 'words':
             words(A.arg or die('sebutkan file VO.'), A.timings)
+        elif A.cmd == 'stock':
+            import stock as STK
+            d, k, errs = STK.fetch(PROJ, A.arg or die('sebutkan kata kunci, mis. stock "indonesian woman smartphone"'), A.n)
+            for e in errs:
+                print('  catatan:', e)
+            if not k:
+                die('tidak ada foto yang cocok/terunduh. Coba kata kunci lain (bahasa Inggris, tambah "isolated"/"studio").')
+            print(f'{k} foto: {os.path.relpath(d, PROJ)}/01.jpg ...\nLembar pratinjau: {os.path.join(d, "sheet.jpg")}')
+        elif A.cmd == 'removebg':
+            import stock as STK
+            src = os.path.abspath(A.arg or die('sebutkan foto, mis. stock/kata/03.jpg'))
+            dst = A.arg2 or die('sebutkan nama hasil, mis. assets/cut_tokoh.png')
+            dst = dst if os.path.isabs(dst) else P(dst)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            print('Menghapus latar (pertama kali mengunduh model ~170 MB)...')
+            STK.removebg(src, dst)
+            cutout(dst, dst, A.kind)
+            STK.log_source(PROJ, src, dst)
         elif A.cmd == 'cutout':
             cutout(A.arg or die('sebutkan gambar.'), A.arg2 or die('sebutkan nama hasil, mis. assets/tokoh.png'), A.kind)
         elif A.cmd == 'stills':
