@@ -76,5 +76,8 @@
     "mood": "santai optimis",
     "bpm": 100,
     "file": null
-  }
+  },
+  "background": "rich",
+  "motif": true,
+  "grain": true
 }

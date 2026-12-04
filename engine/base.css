@@ -17,6 +17,8 @@ body{background:#000;overflow:hidden;font-family:RS,sans-serif;-webkit-font-smoo
 .a{position:absolute}
 .logo{left:84px;top:150px;width:var(--logo-w,250px);max-height:110px;object-fit:contain;object-position:0 50%}
 .dm{left:540px;top:960px}
+/* tekstur halus supaya latar tidak terasa datar (matikan: brand.json "grain": false) */
+.gr{position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 120% 80% at 50% 45%,transparent 55%,rgba(0,0,0,.35))}
 svg{display:block;overflow:visible}
 em{font-style:normal;color:var(--acc)}
 .h{font-weight:800;line-height:1.04;letter-spacing:-.02em;word-spacing:.03em;white-space:nowrap}

@@ -81,9 +81,10 @@ function build() {
     s.org = c.origin || [[540, 1000], [860, 1300], [200, 1500], [700, 1000]][i % 4];
     const el = s.el = document.createElement('section'); el.className = 'sc';
     el.style.setProperty('--ink', th.ink); el.style.setProperty('--acc', th.acc);
-    el.innerHTML = '<div class="bg"></div><div class="a dm"' + (BRAND.motif ? '' : ' style="display:none"') + '></div>';
+    el.innerHTML = '<div class="bg"></div>' + (BRAND.grain ? '<div class="gr"></div>' : '') + '<div class="a dm"' + (BRAND.motif ? '' : ' style="display:none"') + '></div>';
+    const lt = th.kind === 'light', mc = lt ? th.ink : '#fff';   // motif kotak berputar (gaya SAMA); di tema terang memakai warna teks tipis
     let q = '<svg width="10" height="10">';
-    [1500, 1160, 860, 580].forEach((z, k) => q += `<rect class="dq" data-i="${k}" x="${-z / 2}" y="${-z / 2}" width="${z}" height="${z}" rx="${z * .24}" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".10" stroke-width="3"/>`);
+    [1500, 1160, 860, 580].forEach((z, k) => q += `<rect class="dq" data-i="${k}" x="${-z / 2}" y="${-z / 2}" width="${z}" height="${z}" rx="${z * .24}" fill="${mc}" fill-opacity="${lt ? .025 : .045}" stroke="${mc}" stroke-opacity="${lt ? .07 : .10}" stroke-width="3"/>`);
     $('.dm', el).innerHTML = q + '</svg>';
     const a = x => cueAt(x, s.T - .05);
     const r = SCENES[c.type](c, { s, at: a, T: s.T, end: s.end, exit: s.exit });
@@ -110,6 +111,7 @@ function render(t) {
     const keep = cut && t < s.T + .45;                 // adegan "cut" menumpuk transparan di atas adegan sebelumnya
     $('.bg', s.el).style.background = keep ? 'none' : mesh(s.th.bg, t);
     $('.dm', s.el).style.opacity = keep ? 0 : 1;
+    const gr = $('.gr', s.el); if (gr) gr.style.display = keep ? 'none' : 'block';
     $$('.dq', s.el).forEach(q => q.setAttribute('transform', `rotate(${45 + t * (q.dataset.i % 2 ? -2.5 : 2.5)}) scale(${1 + .03 * Math.sin(t * 1.2 + +q.dataset.i)})`));
     if (i && !cut) clip(s.el, a + .1, s.org, t); else s.el.style.clipPath = 'none';
     s.update(t);

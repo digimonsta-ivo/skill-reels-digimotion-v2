@@ -101,26 +101,42 @@ def font_path(proj, B):
 
 
 # ------------------------------------------------------------------ tema
+def blobs(kind, c1, c2, pal, acc, strength=1.0):
+    """Mesh gradient berlapis (gaya SAMA): 4-5 cahaya besar berwarna kontras yang bergerak pelan.
+    kind: dark | light | bright | cover. strength: 1 = kaya (default), .6 = lembut, 0 = datar."""
+    o, n, b, s, y = pal['o'], pal['n'], pal['b'], pal['s'], pal['y']
+    lb, g, p, po = pal['lb'], pal['g'], pal['p'], pal['po']
+    R = {
+        'dark': [[1000, 1900, 1100, b, .75], [0, 1500, 800, b if lum(b) < .35 else s, .45], [900, 200, 700, mix(c1, b, .55), .8], [60, 260, 560, o, .32], [540, 1000, 480, s, .14]],
+        'light': [[980, 200, 800, g], [0, 900, 700, mix(s, '#ffffff', .55)], [1000, 1800, 900, y, .9], [60, 1750, 600, p, .7], [540, 1100, 520, lb, .5]],
+        'bright': [[1000, 1750, 1000, po, .85], [60, 100, 700, mix(o, '#000000', .78), .8], [100, 1900, 650, b, .55], [1000, 200, 620, mix(o, '#ffffff', .75), .6], [500, 1000, 460, y, .18]],
+        'cover': [[1050, 1850, 600, po], [40, 1850, 900, b], [420, 1900, 520, mix(s, '#ffffff', .6), .9], [0, 60, 700, mix(o, '#000000', .8), .7], [1000, 100, 700, mix(o, '#ffffff', .82)]],
+    }[kind]
+    return [[x, yy, r, c, round((a[0] if a else 1) * strength, 3)] for x, yy, r, c, *a in R]
+
+
 def themes(B, pal, logos):
     o, n, b, s, y = pal['o'], pal['n'], pal['b'], pal['s'], pal['y']
     dark_ink_on_o = lum(o) > .45
+    st = {'rich': 1.0, 'soft': .6, 'flat': 0}.get(B.get('background', 'rich'), 1.0)
     base = {
-        'dark': dict(bg=[n, mix(n, b, .78)], ink='#ffffff', accent=y if lum(y) > .3 else mix(o, '#ffffff', .6), logo='light'),
-        'light': dict(bg=['#ffffff', mix(pal['lb'], '#ffffff', .45)], ink=n, accent=o, logo='color'),
-        'bright': dict(bg=[o, mix(o, '#000000', .82)], ink=n if dark_ink_on_o else '#ffffff', accent=n if dark_ink_on_o else (y if lum(y) > .5 else '#ffffff'), logo='dark' if dark_ink_on_o else 'light'),
+        'dark': dict(bg=[n, n], ink='#ffffff', accent=y if lum(y) > .3 else mix(o, '#ffffff', .6), logo='light', kind='dark'),
+        'light': dict(bg=[mix(pal['lb'], '#ffffff', .55), mix(pal['g'], '#ffffff', .4), mix(y, '#ffffff', .35)], ink=n, accent=o, logo='color', kind='light'),
+        'bright': dict(bg=[o, mix(o, '#ffffff', .85)], ink=n if dark_ink_on_o else '#ffffff', accent=n if dark_ink_on_o else (y if lum(y) > .5 else '#ffffff'), logo='dark' if dark_ink_on_o else 'light', kind='bright'),
     }
-    base['cover'] = dict(base['bright'], logo=None)
+    base['cover'] = dict(base['bright'], bg=[mix(o, '#ff0000', .93), o, mix(o, '#ffffff', .78)], logo=None, kind='cover')
     user = B.get('themes') or {}
     T = {}
     for k, v in list(base.items()) + list(user.items()):
         v = dict(v)
         bg = v.get('bg') or [n, n]
-        c1, c2 = (bg + bg)[:2]
+        stops = bg if len(bg) > 1 else bg * 2
+        kind = v.get('kind') or ('light' if lum(stops[0]) > .5 else 'dark')
         acc = v.get('accent', o)
-        bl = v.get('blobs') or [[1000, 1850, 900, acc, .35], [0, 300, 700, c2, .8], [200, 1750, 600, b if mix(b, c1, .5) != c1 else s, .3]]
+        bl = v.get('blobs') or blobs(kind, stops[0], stops[-1], pal, acc, st)
+        grad = f'linear-gradient(170deg,{stops[0]},{stops[1]})' if len(stops) == 2 else 'linear-gradient(170deg,' + ','.join(f'{c} {round(i * 100 / (len(stops) - 1))}%' for i, c in enumerate(stops)) + ')'
         lg = v.get('logo', 'light')
-        T[k] = dict(ink=v.get('ink', '#ffffff'), acc=acc, logo=logos.get(lg) if lg else None,
-                    bg=[f'linear-gradient(170deg,{c1},{c2})', bl])
+        T[k] = dict(ink=v.get('ink', '#ffffff'), acc=acc, logo=logos.get(lg) if lg else None, kind=kind, bg=[grad, bl])
     return T
 
 
@@ -152,7 +168,7 @@ def bundle(proj):
     if B.get('logo_width'):
         css += f':root{{--logo-w:{int(B["logo_width"])}px}}\n'
     open(os.path.join(proj, 'build', 'brand.css'), 'w').write(css)
-    BR = dict(name=B.get('name', ''), motif=bool(B.get('motif')), logo=logos, themes=themes(B, pal, logos), palette=pal)
+    BR = dict(name=B.get('name', ''), motif=B.get('motif', True) is not False and B.get('background', 'rich') != 'flat', grain=B.get('grain', True) is not False, logo=logos, themes=themes(B, pal, logos), palette=pal)
     open(os.path.join(proj, 'build', 'brand.js'), 'w').write('window.BRAND=' + json.dumps(BR, ensure_ascii=False) + ';')
     D = scene_dirs(proj)
     js = [open(os.path.join(LIB, '_core.js')).read()]

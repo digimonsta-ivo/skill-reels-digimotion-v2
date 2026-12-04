@@ -37,6 +37,7 @@ python3 $SK check <proyek>/scenes/<nama> | promote <nama> [--share --yes] | cata
 | VO | Sesuai intake B8b: file VO sendiri, generate sendiri (ElevenLabs/Google AI Studio/lainnya), atau Creative Claw. **Tidak ada → suara bawaan** (edge-tts Ardi/Gadis, gratis). Detail: `references/vo.md` |
 | Tempo | `"tempo": "auto"` (tidak tergesa, tidak lambat) |
 | Font | **Rethink Sans** (Google Fonts, lisensi OFL, bebas komersial; file `engine/assets/RethinkSans.ttf`). Dipakai bila brand tidak punya font, file/lisensinya tidak ada, atau brand tidak punya identitas (mis. komunitas/dusun). Font brand yang berlisensi tetap didahulukan |
+| Latar | **Kaya (gaya SAMA)**: mesh gradient 4-5 cahaya berwarna kontras yang bergerak pelan + motif kotak membulat berputar + tekstur grain halus. Dibuat otomatis dari palet. Atur di `brand.json`: `"background": "rich"` (default) / `"soft"` / `"flat"`, `"motif": false`, `"grain": false`; tema khusus boleh punya `blobs` sendiri |
 | Musik | Musik sintetis bawaan, "optimis tapi korporat", bebas royalti |
 | Durasi | **Rekomendasi 60 detik** (naskah sekitar 130-140 kata); rentang yang diterima 45-75 detik (110-150 kata) |
 | Gambar | **Lepasan**: orang/objek berupa PNG transparan yang berdiri bebas di atas latar tema, tanpa bingkai, kartu foto, atau sudut membulat. Latar dihapus langsung oleh Claude di Pixelcut tanpa bertanya (`references/visual.md`) |
