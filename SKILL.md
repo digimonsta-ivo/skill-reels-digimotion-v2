@@ -36,7 +36,7 @@ python3 $SK check <proyek>/scenes/<nama> | promote <nama> [--share --yes] | cata
 | Subtitle | Tidak ada; teks layar berupa judul/poin ringkas |
 | VO | Sesuai intake B8b: file VO sendiri, generate sendiri (ElevenLabs/Google AI Studio/lainnya), atau Creative Claw. **Tidak ada → suara bawaan** (edge-tts Ardi/Gadis, gratis). Detail: `references/vo.md` |
 | Tempo | `"tempo": "auto"` (tidak tergesa, tidak lambat) |
-| Font | **Rethink Sans family** (Google Fonts, OFL, bebas komersial; variable 400–800, file `engine/assets/RethinkSans.ttf`): **headline ExtraBold 800** (tracking -0,02em), **isi Medium 500**, label/tombol SemiBold 600. Pilihan lain lewat `brand.json` `"font"`: satu font untuk semua, atau **font berbeda untuk headline dan isi** (file brand sendiri atau nama Google Font apa pun, diunduh otomatis saat build). Lihat bagian Font di bawah |
+| Font | **Ditanyakan ke user (intake A5), tidak dipilih otomatis.** Pilihan bawaan: **Rethink Sans family** (Google Fonts, OFL, bebas komersial; variable 400–800, file `engine/assets/RethinkSans.ttf`): **headline ExtraBold 800** (tracking -0,02em), **isi Medium 500**, label/tombol SemiBold 600. Pilihan lain lewat `brand.json` `"font"`: satu font untuk semua, atau **font berbeda untuk headline dan isi** (file brand sendiri atau nama Google Font apa pun, diunduh otomatis saat build). Lihat bagian Font di bawah |
 | Latar | **Kaya (gaya SAMA)**: mesh gradient 4-5 cahaya berwarna kontras yang bergerak pelan + motif kotak membulat berputar + tekstur grain halus. Dibuat otomatis dari palet. Atur di `brand.json`: `"background": "rich"` (default) / `"soft"` / `"flat"`, `"motif": false`, `"grain": false`; tema khusus boleh punya `blobs` sendiri |
 | Motif latar | `"motif": "squares"` (kotak membulat berputar, default) atau **`"logo"`: elemen/simbol logo brand sendiri** (`logo.mark` atau `motif_image`, PNG transparan/SVG) sebagai siluet sangat tipis (opacity .08 gelap / .055 terang, rata-rata lebih tipis karena kilau), **bergerak dinamis** dan komposisinya bergantian per adegan: kawanan logo melayang dengan parallax, potongan raksasa di sudut, gema/riak yang membesar lalu memudar, pola kecil berulang, trio melayang; semuanya diberi kilau yang menyapu pelan dan muncul halus saat adegan mulai. Simbol putih di dalam kotak berwarna: `"motif_mask": "luminance"`. Tidak diputar kecuali `"motif_spin": true` (banyak guideline melarang logo diputar). Lihat `references/visual.md` |
 | Musik | Musik sintetis bawaan, "optimis tapi korporat", bebas royalti |
@@ -95,7 +95,7 @@ Untuk tiap adegan khusus yang dipakai di reels yang disetujui:
 Tambahan untuk brand umum:
 - Jangan memakai warna di luar palet kecuali netral (putih, hitam, abu). Adegan memakai variabel warna, jadi cukup atur `brand.json.colors`.
 - Logo: `logo.light` di latar gelap, `logo.color`/`logo.dark` di latar terang; patuhi `logo.rules`. Tanpa logo → lockup teks sementara dibuat otomatis (Rethink Sans), sebutkan ke user.
-- Font (intake A5): tiga pilihan untuk user.
+- Font (intake A5) **wajib ditanyakan ke user, termasuk untuk tes dan video pendek. Jangan memilih font sendiri**; bila user minta dipilihkan, tampilkan saran kombinasi lalu biarkan user memilih. Tiga pilihan:
   1. **Bawaan**: Rethink Sans family (headline 800, isi 500). Tidak perlu diisi.
   2. **Satu font lain** untuk semua: `"font": "Poppins"` (nama Google Font) atau `"font": {"name": "Brand Sans", "file": "fonts/BrandSans.ttf"}`.
   3. **Kombinasi** headline + isi, masing-masing bebas (file sendiri atau Google Font):

@@ -17,7 +17,7 @@ Cara pakai:
 | A2 | Ada brand guideline (PDF/Figma)? Mohon kirim. | Wajib | File guideline, atau minimal kode warna HEX | "Warnanya biru" → "Kode HEX-nya? Atau kirim logo/situs agar saya ambil warnanya" |
 | A3 | Warna utama, sekunder, dan aksen (HEX)? Warna apa yang dilarang? | Wajib | 1 utama, 1-2 sekunder, 1 aksen, plus pantangan | "Bebas" → "Saya pakai warna dari logo, oke?" |
 | A4 | File logo: versi berwarna, putih, dan gelap (PNG transparan/SVG)? Aturan pakainya? | Wajib | Minimal 2 versi (untuk latar terang dan gelap) + jarak aman | Hanya JPG berlatar → "Ada versi transparan? Kalau tidak, saya rapikan dulu dan minta persetujuan" |
-| A5 | Font? Pilih: (a) bawaan Rethink Sans family, (b) satu font lain untuk semua, (c) font berbeda untuk headline dan isi | Opsional | (a) / (b) nama Google Font atau file TTF/OTF/WOFF2 + lisensi / (c) headline: nama/file + ketebalan, isi: nama/file + ketebalan | Tidak dijawab → (a) Rethink Sans: headline 800, isi 500. Font berbayar tanpa file/lisensi → sarankan Google Font mirip dan beri tahu user. Bingung memilih → tawarkan saran kombinasi di SKILL.md |
+| A5 | Font? Pilih: (a) bawaan Rethink Sans family, (b) satu font lain untuk semua, (c) font berbeda untuk headline dan isi | **Wajib, selalu ditanyakan** (juga untuk tes/video pendek; jangan dipilihkan sendiri) | (a) / (b) nama Google Font atau file TTF/OTF/WOFF2 + lisensi / (c) headline: nama/file + ketebalan, isi: nama/file + ketebalan | "Terserah"/bingung → tawarkan saran kombinasi di SKILL.md dan minta user memilih satu. Font berbayar tanpa file/lisensi → sarankan Google Font mirip dan minta konfirmasi. Font bawaan hanya dipakai bila user memilih (a) |
 | A6 | Kepribadian brand dalam 3 kata? | Wajib | Kata sifat konkret: "tenang, ahli, hangat" | "Profesional" saja → "Profesional yang kaku atau yang santai? Contoh brand yang mirip?" |
 | A7 | Sapaan ke audiens: Anda / kamu / kak / tanpa sapaan? | Wajib | Satu pilihan tegas | — |
 | A8 | Gaya ilustrasi/visual: foto asli, ilustrasi 3D, flat, maskot? Ada aset resmi? | Opsional | Contoh gambar atau link aset resmi | "Yang bagus aja" → tunjukkan 2-3 opsi gaya |
@@ -70,6 +70,7 @@ Catatan lisensi (internal; sampaikan ke user hanya bila relevan):
 
 ## Pertanyaan pilihan (siap pakai di AskUserQuestion)
 
+- **Font (A5):** Bawaan Rethink Sans (headline 800, isi 500) · Satu font lain untuk semua (sebutkan nama/kirim file) · Font berbeda untuk headline & isi (sebutkan keduanya) · Pilihkan kombinasi (tampilkan saran, user memilih)
 - **Sapaan (A7):** Anda (formal) · kamu (santai) · kak (ramah, ritel) · tanpa sapaan
 - **Tujuan (B4):** Edukasi · Promo/penjualan · Awareness brand · Rekrutmen/event
 - **Sumber VO (B8b):** Pakai suara bawaan (Recommended bila tidak punya) · Sudah punya file VO · Generate sendiri (ElevenLabs/Google AI Studio/lainnya) · Claude generate via Creative Claw
@@ -87,7 +88,7 @@ Lanjut hanya bila semua ini bisa dijawab dalam satu kalimat:
 2. Mereka harus **ingat apa**? (B3)
 3. Mereka harus **melakukan apa**? (B5)
 4. Video ini **terdengar seperti apa**? (A6 + B9 + B11)
-5. Video ini **terlihat seperti apa**? (A3 + A4 + A8 + C1)
+5. Video ini **terlihat seperti apa**? (A3 + A4 + **A5 font** + A8 + C1)
 6. Gambarnya **dari mana dan boleh dipakai**? (C2, C4; tanpa jawaban = stok gratis bawaan)
 
 Satu saja belum jelas → tanyakan dulu.
