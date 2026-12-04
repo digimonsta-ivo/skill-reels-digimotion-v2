@@ -7,6 +7,8 @@ Skill Claude Code untuk membuat video reels 9:16 (juga 1:1/16:9) bagi brand apa 
 
 - **Pustaka bersama:** adegan baru dari pengguna masuk lewat Pull Request; semua pengguna mendapatkannya lewat `reel.py update`.
 
+**Panduan lengkap untuk pengguna baru: [CARA_PAKAI.md](CARA_PAKAI.md)** (pasang, pertanyaan yang akan diajukan, pilihan font/latar/suara, preview, render).
+
 ## Yang baru di v2
 - **Latar tidak flat**: mesh gradient berwarna yang bergerak, motif kotak berputar, tekstur grain halus (`background`, `motif`, `grain`).
 - **Motif dari logo brand** yang bergerak dinamis: kawanan melayang (parallax), gema/riak, potongan raksasa, pola, trio, plus kilau yang menyapu pelan (`"motif": "logo"`, `logo.mark`).
