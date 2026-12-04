@@ -1,0 +1,6 @@
+/* hub */
+.core{left:420px;top:940px;width:240px;height:240px;border-radius:64px;color:#fff;font-weight:800;font-size:116px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 46px rgba(255,255,255,.65),0 0 110px color-mix(in srgb,var(--o) 75%,transparent)}
+.node{width:380px;height:176px;border-radius:44px;background:linear-gradient(160deg,#fff,var(--t1));display:flex;align-items:center;gap:22px;padding:0 28px;font-weight:800;font-size:36px;line-height:1.05;color:var(--n)}
+.node .ic{width:96px;height:96px;border-radius:28px;flex:none;display:flex;align-items:center;justify-content:center}
+.note{left:84px;width:912px;top:1486px;text-align:center;font-size:42px;font-weight:500;line-height:1.2}
+.note b{font-weight:800;color:var(--y)}

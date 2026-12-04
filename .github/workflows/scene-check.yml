@@ -1,0 +1,58 @@
+# Memeriksa adegan baru/berubah di Pull Request, membuat pratinjau, dan menempelkannya di PR.
+# Merge tetap manual oleh pemilik repo (adegan = kode yang dijalankan di komputer semua pengguna).
+name: scene-check
+on:
+  pull_request:
+    paths: ['scenes/**', 'engine/**', 'scripts/**']
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Adegan yang berubah
+        id: changed
+        run: |
+          git diff --name-only origin/${{ github.base_ref }}...HEAD -- scenes/ | awk -F/ 'NF>2{print $2}' | sort -u | grep -v '^_' > changed.txt || true
+          echo "list=$(paste -sd, changed.txt)" >> "$GITHUB_OUTPUT"
+          cat changed.txt
+      - name: Pemeriksaan statis (nama, isi folder, pola terlarang, warna langsung, meta.json)
+        run: |
+          set -e
+          for n in $(cat changed.txt); do
+            [ -d "scenes/$n" ] || continue
+            python3 -c "import sys;sys.path.insert(0,'scripts');import library as L;p=L.check('scenes/$n');print('$n:', 'LOLOS' if not p else p);sys.exit(1 if p else 0)"
+          done
+          # adegan tidak boleh menimpa nama lain yang sudah ada di branch utama dengan isi berbeda tanpa disengaja
+          for n in $(cat changed.txt); do
+            if git cat-file -e origin/${{ github.base_ref }}:scenes/$n/scene.js 2>/dev/null; then echo "::warning::$n mengubah adegan yang sudah ada; cek kompatibilitas isian (fields) lama."; fi
+          done
+      - name: Katalog harus sinkron
+        run: |
+          python3 -c "import sys;sys.path.insert(0,'scripts');import library as L;L.catalog()"
+          git diff --exit-code scenes/CATALOG.md scenes/catalog.json || (echo "::error::Jalankan 'python3 scripts/reel.py catalog' lalu commit ulang CATALOG.md + catalog.json" && exit 1)
+      - name: Siapkan render (ffmpeg, Chromium)
+        if: steps.changed.outputs.list != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q pillow playwright numpy
+          python3 -m playwright install --with-deps chromium > /dev/null
+          mkdir -p ~/.cache/skill-reels-digimotion && python3 -m venv --system-site-packages ~/.cache/skill-reels-digimotion/venv
+      - name: Render galeri adegan yang berubah
+        if: steps.changed.outputs.list != ''
+        run: python3 scripts/reel.py gallery /tmp/gal --only "${{ steps.changed.outputs.list }},end"
+      - uses: actions/upload-artifact@v4
+        if: steps.changed.outputs.list != ''
+        with: { name: pratinjau-adegan, path: /tmp/gal/build/gallery.png }
+      - name: Tempel pratinjau di PR
+        if: steps.changed.outputs.list != '' && github.event.pull_request.head.repo.full_name == github.repository
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh pr comment ${{ github.event.pull_request.number }} --body "Pemeriksaan adegan **lolos**: ${{ steps.changed.outputs.list }}. Pratinjau (gallery.png) ada di artefak run ini: $URL"

@@ -1,0 +1,46 @@
+{
+ "title": "Lokasi bertingkat",
+ "use": "Alamat/wilayah dari besar ke kecil, pin jatuh di tingkat terakhir, chip \"dekat dengan\".",
+ "origin": "v1",
+ "fields": "lines, levels[{kind,name,at}], nearLabel, near[{icon,text,at}]",
+ "variants": "2-4 tingkat; near opsional 0-3",
+ "sample": {
+  "lines": [
+   "Ada di",
+   "*mana, sih?*"
+  ],
+  "levels": [
+   {
+    "kind": "Kota",
+    "name": "Kota Contoh",
+    "at": "@.4"
+   },
+   {
+    "kind": "Kecamatan",
+    "name": "Tengah",
+    "at": "@.8"
+   },
+   {
+    "kind": "Kantor",
+    "name": "Brand Contoh",
+    "at": "@1.2"
+   }
+  ],
+  "nearLabel": "Dekat dengan",
+  "near": [
+   {
+    "icon": "road",
+    "text": "Jalan utama",
+    "at": "@1.9"
+   },
+   {
+    "icon": "city",
+    "text": "Pusat kota",
+    "at": "@2.2"
+   }
+  ]
+ },
+ "name": "locate",
+ "theme_hint": "light",
+ "version": 1
+}

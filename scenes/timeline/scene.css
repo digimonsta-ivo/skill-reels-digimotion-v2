@@ -1,0 +1,7 @@
+/* timeline */
+.tlbar{left:124px;width:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 30%,transparent);transform-origin:50% 0}
+.tli{left:84px;width:912px;height:200px}
+.tld{position:absolute;left:22px;top:18px;width:52px;height:52px;border-radius:16px;background:var(--o);box-shadow:0 0 0 10px color-mix(in srgb,var(--o) 25%,transparent)}
+.tly{position:absolute;left:112px;top:0;font-size:66px;font-weight:800;color:var(--acc);letter-spacing:-.02em;line-height:1}
+.tlc{position:absolute;left:112px;top:84px;width:800px;border-radius:40px;background:#fff;color:var(--n);padding:24px 34px}
+.tlc b{display:block;font-size:42px;font-weight:800;line-height:1.1;letter-spacing:-.01em}.tlc small{display:block;font-size:30px;font-weight:500;color:var(--mut);margin-top:6px}

@@ -1,0 +1,36 @@
+{
+ "title": "Tiga kartu foto horizontal",
+ "use": "Tiga kegunaan, tiap kartu foto + ikon + label (foto boleh persegi di kartu).",
+ "origin": "v1",
+ "fields": "lines, items[{image,icon,text,at}]",
+ "variants": "-",
+ "sample": {
+  "lines": [
+   "Bisa untuk",
+   "*apa saja?*"
+  ],
+  "items": [
+   {
+    "image": "sample/photo.svg",
+    "icon": "video",
+    "text": "Nonton",
+    "at": "@.4"
+   },
+   {
+    "image": "sample/photo.svg",
+    "icon": "music",
+    "text": "Musik",
+    "at": "@.9"
+   },
+   {
+    "image": "sample/photo.svg",
+    "icon": "chat",
+    "text": "Ngobrol",
+    "at": "@1.4"
+   }
+  ]
+ },
+ "name": "uses",
+ "theme_hint": "light",
+ "version": 1
+}

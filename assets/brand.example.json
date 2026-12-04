@@ -1,0 +1,80 @@
+{
+  "name": "Kopi Contoh",
+  "pronounce": "Kopi Contoh",
+  "personality": [
+    "hangat",
+    "santai",
+    "bisa diandalkan"
+  ],
+  "address": "kamu",
+  "colors": {
+    "primary": "#c8553d",
+    "dark": "#2b1d16",
+    "secondary": [
+      "#588b8b",
+      "#a8d0c6"
+    ],
+    "soft": [
+      "#f3e4d7",
+      "#e3efe9",
+      "#fbe0d4",
+      "#f2c57c",
+      "#ffe7a3"
+    ],
+    "highlight": "#f2c57c",
+    "forbidden": []
+  },
+  "font": {
+    "name": "Rethink Sans",
+    "file": null,
+    "fallback": "Rethink Sans (Google Fonts)"
+  },
+  "logo": {
+    "color": "assets/logo_color.png",
+    "light": "assets/logo_white.png",
+    "dark": "assets/logo_color.png",
+    "rules": "Jangan diputar atau diberi bayangan."
+  },
+  "themes": {
+    "krem": {
+      "bg": [
+        "#fbf3ea",
+        "#f3e4d7"
+      ],
+      "ink": "#2b1d16",
+      "accent": "#c8553d",
+      "logo": "color"
+    }
+  },
+  "visual_style": "Foto lepasan hangat, sudut membulat.",
+  "donts": [
+    "klaim 'terenak' tanpa data"
+  ],
+  "cta": {
+    "text": "Mampir ke kedai terdekat",
+    "url": "kopicontoh.id",
+    "social": "@kopicontoh"
+  },
+  "vo": {
+    "voice": "suara bawaan (Gadis)",
+    "tone": "santai, hangat"
+  },
+  "assets": {
+    "own_stock": {
+      "library": null,
+      "paid_account": null
+    },
+    "ai_images": {
+      "allowed": false,
+      "limits": "",
+      "credit_budget": 0
+    },
+    "people": "anak muda Indonesia",
+    "third_party_logos": []
+  },
+  "music": {
+    "mood": "santai optimis",
+    "bpm": 100,
+    "file": null
+  }
+}

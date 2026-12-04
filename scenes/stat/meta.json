@@ -1,0 +1,23 @@
+{
+ "title": "Angka besar + cincin",
+ "use": "Satu data utama dengan cincin progres, opsional kartu dan sumber.",
+ "origin": "v1",
+ "fields": "lines, value, prefix, suffix, decimals, ring, at, landAt, label[], card{icon,title,sub,at}, source",
+ "variants": "dengan/tanpa kartu",
+ "sample": {
+  "lines": [
+   "Angka",
+   "*penting*"
+  ],
+  "value": 72,
+  "at": "@1",
+  "label": [
+   "pelanggan",
+   "kembali lagi"
+  ],
+  "source": "Contoh data"
+ },
+ "name": "stat",
+ "theme_hint": "bright",
+ "version": 1
+}

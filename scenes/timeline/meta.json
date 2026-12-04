@@ -1,0 +1,35 @@
+{
+ "title": "Linimasa",
+ "use": "Sejarah/tonggak brand: 2-4 tahun dengan judul singkat.",
+ "origin": "v1 (baru)",
+ "fields": "lines, items[{year,title,sub,at}]",
+ "variants": "2-4 titik",
+ "sample": {
+  "lines": [
+   "Perjalanan",
+   "*kami*"
+  ],
+  "items": [
+   {
+    "year": "2010",
+    "title": "Berdiri",
+    "sub": "kantor pertama",
+    "at": "@.5"
+   },
+   {
+    "year": "2016",
+    "title": "Cabang ke-10",
+    "at": "@1.1"
+   },
+   {
+    "year": "2024",
+    "title": "Go digital",
+    "sub": "aplikasi resmi",
+    "at": "@1.7"
+   }
+  ]
+ },
+ "name": "timeline",
+ "theme_hint": "dark",
+ "version": 1
+}

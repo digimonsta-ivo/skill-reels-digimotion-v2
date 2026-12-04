@@ -1,0 +1,49 @@
+{
+ "title": "Sebelum / sesudah",
+ "use": "Dua kolom: masalah (dicoret, redup) lalu solusi (masuk dari kanan, dicentang).",
+ "origin": "v1 (baru)",
+ "fields": "lines, before{label,items[{text,at}]}, after{label,at,items[{text,at}]}",
+ "variants": "label bebas (Dulu/Sekarang, Tanpa/Dengan)",
+ "sample": {
+  "lines": [
+   "Bedanya",
+   "*terasa.*"
+  ],
+  "before": {
+   "items": [
+    {
+     "text": "Antre lama",
+     "at": "@.4"
+    },
+    {
+     "text": "Ribet",
+     "at": "@.8"
+    },
+    {
+     "text": "Mahal",
+     "at": "@1.2"
+    }
+   ]
+  },
+  "after": {
+   "at": "@1.8",
+   "items": [
+    {
+     "text": "Cepat",
+     "at": "@2.2"
+    },
+    {
+     "text": "Praktis",
+     "at": "@2.5"
+    },
+    {
+     "text": "Hemat",
+     "at": "@2.8"
+    }
+   ]
+  }
+ },
+ "name": "beforeafter",
+ "theme_hint": "dark",
+ "version": 1
+}

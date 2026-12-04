@@ -1,0 +1,8 @@
+/* stat */
+.num{left:0;width:1080px;top:712px;text-align:center;font-size:230px;font-variant-numeric:tabular-nums}
+.slab{left:84px;width:912px;top:1178px;text-align:center;font-size:44px;font-weight:500;line-height:1.2}
+.slab b{font-weight:800}
+.scard{left:134px;top:1312px;width:812px;height:208px;border-radius:56px;background:linear-gradient(120deg,var(--t3),var(--y));display:flex;align-items:center;gap:32px;padding:0 44px;color:var(--n)}
+.scard .t1{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1}.scard .t1 em{color:var(--o)}
+.scard .t2{font-size:34px;font-weight:500;line-height:1.15;margin-top:12px}
+.src0{left:84px;width:912px;top:1556px;text-align:center;font-size:26px;font-weight:500}

@@ -1,0 +1,19 @@
+{
+ "title": "Testimoni",
+ "use": "Kutipan pelanggan/tokoh: kalimat muncul per kata, orang lepasan, kartu nama, opsional bintang.",
+ "origin": "v1 (baru)",
+ "fields": "lines (opsional), quote, at, quoteDur, author, nameAt, role, image, imagePos, stars",
+ "variants": "dengan/tanpa judul, bintang",
+ "sample": {
+  "quote": "Pelayanannya *cepat* dan ramah. Pasti balik lagi!",
+  "at": "@.3",
+  "role": "Pelanggan",
+  "nameAt": "@2.2",
+  "image": "sample/person2.svg",
+  "stars": true,
+  "author": "Rina"
+ },
+ "name": "quote",
+ "theme_hint": "light",
+ "version": 1
+}

@@ -1,0 +1,4 @@
+/* grid */
+.gtile{width:440px;height:350px;border-radius:56px;background:#fff;color:var(--n);padding:40px;display:flex;flex-direction:column}
+.gtile span{width:104px;height:104px;border-radius:32px;background:linear-gradient(135deg,var(--o2),var(--o));display:flex;align-items:center;justify-content:center;margin-bottom:auto}
+.gtile b{font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-.02em}.gtile small{font-size:30px;font-weight:500;color:var(--mut);margin-top:8px}

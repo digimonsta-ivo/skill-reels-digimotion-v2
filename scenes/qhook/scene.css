@@ -1,0 +1,12 @@
+/* qhook */
+.qcard{left:84px;top:620px;width:912px;height:900px;border-radius:72px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.qcard img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform-origin:50% 40%}
+.qcard i{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--n) 0%,transparent) 45%,color-mix(in srgb,var(--n) 85%,transparent))}
+.toast{left:124px;top:660px;width:832px;height:150px;border-radius:44px;background:rgba(255,255,255,.97);display:flex;align-items:center;gap:26px;padding:0 32px;color:var(--n);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.toast span{width:92px;height:92px;border-radius:28px;background:var(--o);display:flex;align-items:center;justify-content:center;flex:none}
+.toast small{display:block;font-size:28px;font-weight:500;color:var(--mut)}.toast b{font-size:42px;font-weight:800;letter-spacing:-.01em}
+.qchip{right:124px;height:96px;padding:0 40px;font-size:42px;color:#fff;background:var(--o);box-shadow:0 14px 34px color-mix(in srgb,var(--o) 45%,transparent);transform-origin:100% 50%}
+.qchip[data-i="0"]{top:880px}.qchip[data-i="1"]{top:1000px}.qchip[data-i="2"]{top:1120px}
+.meter{left:124px;top:1330px;width:832px;color:#fff}
+.mt{display:flex;justify-content:space-between;align-items:baseline;font-size:38px;margin-bottom:16px}.mt b{font-weight:800}.mt span{font-size:56px;font-weight:800}
+.mb{height:40px;border-radius:20px;background:rgba(255,255,255,.22);overflow:hidden}.mb i{display:block;height:100%;border-radius:20px}

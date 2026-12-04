@@ -1,0 +1,32 @@
+{
+ "title": "Pernyataan + kata besar",
+ "use": "Pesan kunci: judul kecil (baris terakhir bisa dicoret) + 1-3 kata besar + orang lepasan.",
+ "origin": "v1",
+ "fields": "lines, strikeAt, words[{text,at}] (maks 3), image, imagePos, landmark (path gambar siluet, opsional)",
+ "variants": "dengan/tanpa coretan, landmark",
+ "sample": {
+  "lines": [
+   "Bukan sekadar",
+   "*produk*"
+  ],
+  "words": [
+   {
+    "text": "Tapi",
+    "at": "@.8"
+   },
+   {
+    "text": "*solusi.*",
+    "at": "@1.3"
+   }
+  ],
+  "image": "sample/person.svg",
+  "imagePos": [
+   520,
+   900,
+   560
+  ]
+ },
+ "name": "statement",
+ "theme_hint": "bright",
+ "version": 1
+}

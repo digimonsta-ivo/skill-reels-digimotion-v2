@@ -1,0 +1,31 @@
+{
+ "title": "Perkenalan brand",
+ "use": "Kenalkan brand: ikon/logo besar, nama, lencana keunggulan, 2 sektor.",
+ "origin": "v1",
+ "fields": "mark, brandName, nameAt, badge[small,teks], badgeAt, sectors[{text,at}], source",
+ "variants": "-",
+ "sample": {
+  "mark": "sample/mark.svg",
+  "nameAt": "@.3",
+  "badge": [
+   "Resmi",
+   "Mitra terpercaya<br>sejak 2010"
+  ],
+  "badgeAt": "@1.2",
+  "sectors": [
+   {
+    "text": "Ritel",
+    "at": "@1.8"
+   },
+   {
+    "text": "Industri",
+    "at": "@2.1"
+   }
+  ],
+  "source": "Sumber: contoh.com",
+  "brandName": "Brand Contoh"
+ },
+ "name": "intro",
+ "theme_hint": "bright",
+ "version": 1
+}

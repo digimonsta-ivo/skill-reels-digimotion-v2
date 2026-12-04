@@ -1,0 +1,24 @@
+{
+ "title": "Daftar peringkat + brand penonton",
+ "use": "Daftar rekomendasi berbintang, brand penonton di baris terakhir dengan tanda tanya.",
+ "origin": "v1",
+ "fields": "lines, title, items[], you, youAt, shakeAt",
+ "variants": "-",
+ "sample": {
+  "lines": [
+   "Masuk",
+   "*rekomendasi?*"
+  ],
+  "title": "Rekomendasi teratas",
+  "items": [
+   "Brand A",
+   "Brand B",
+   "Brand C"
+  ],
+  "you": "Brand Anda",
+  "youAt": "@2"
+ },
+ "name": "rank",
+ "theme_hint": "light",
+ "version": 1
+}

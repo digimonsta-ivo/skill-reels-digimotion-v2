@@ -1,0 +1,45 @@
+{
+ "title": "Daftar poin + gambar lepasan",
+ "use": "2-4 layanan/kegiatan + objek atau orang lepasan.",
+ "origin": "v1",
+ "fields": "lines, items[{icon,title,sub,at}], image, imagePos, imageAt, imageFrom (right|bottom), itemWidth",
+ "variants": "imageFrom right (objek masuk menyamping) | bottom (orang naik dari bawah)",
+ "sample": {
+  "lines": [
+   "Layanan",
+   "*kami.*"
+  ],
+  "items": [
+   {
+    "icon": "truck",
+    "title": "Antar",
+    "sub": "ke seluruh kota",
+    "at": "@.4"
+   },
+   {
+    "icon": "chat",
+    "title": "Konsultasi",
+    "sub": "gratis",
+    "at": "@.8"
+   },
+   {
+    "icon": "check",
+    "title": "Garansi",
+    "sub": "satu tahun",
+    "at": "@1.2"
+   }
+  ],
+  "itemWidth": 640,
+  "image": "sample/person.svg",
+  "imagePos": [
+   470,
+   1060,
+   680
+  ],
+  "imageFrom": "bottom",
+  "imageAt": "@.2"
+ },
+ "name": "services",
+ "theme_hint": "dark",
+ "version": 1
+}

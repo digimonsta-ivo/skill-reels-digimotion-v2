@@ -1,0 +1,38 @@
+{
+ "title": "Undangan acara",
+ "use": "Acara/promo bertanggal: label, judul, tanggal besar, jam/tempat, ajakan.",
+ "origin": "v1 (baru)",
+ "fields": "tag, lines, date{dow,day,month}, dateAt, note, rows[{icon,text,at}], cta, ctaAt",
+ "variants": "dengan/tanpa note dan cta",
+ "sample": {
+  "tag": "Save the date",
+  "lines": [
+   "Pameran",
+   "*akhir tahun*"
+  ],
+  "date": {
+   "dow": "Sabtu",
+   "day": "20",
+   "month": "Des"
+  },
+  "dateAt": "@.6",
+  "note": "Gratis untuk *umum*",
+  "rows": [
+   {
+    "icon": "clock",
+    "text": "09.00-15.00 WIB",
+    "at": "@1.3"
+   },
+   {
+    "icon": "pin",
+    "text": "Gedung Serbaguna",
+    "at": "@1.7"
+   }
+  ],
+  "cta": "Daftar sekarang",
+  "ctaAt": "@2.3"
+ },
+ "name": "event",
+ "theme_hint": "dark",
+ "version": 1
+}

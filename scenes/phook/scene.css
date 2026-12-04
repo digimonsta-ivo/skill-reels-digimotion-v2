@@ -1,0 +1,4 @@
+/* phook */
+.phalo{left:470px;top:1060px;width:640px;height:640px;border-radius:170px;background:linear-gradient(150deg,var(--s),var(--s) 55%,var(--b));box-shadow:0 0 140px color-mix(in srgb,var(--s) 45%,transparent),inset 0 0 60px rgba(255,255,255,.25)}
+.ppill{left:84px;top:740px;height:104px;padding:0 40px;gap:16px;font-size:42px;color:var(--n);background:var(--y);box-shadow:0 14px 34px rgba(0,0,0,.3);transform-origin:0 50%}
+.pwarn{left:84px;height:100px;padding:0 36px;gap:16px;font-size:40px;color:var(--n);background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.4);transform-origin:0 50%;z-index:3}

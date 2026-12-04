@@ -1,0 +1,5 @@
+/* team */
+.tmb{top:860px;height:560px;border-radius:56px;transform-origin:50% 100%}
+.tmp{top:640px;height:780px;object-fit:contain;object-position:50% 100%}
+.tmc{top:1380px;border-radius:36px;background:#fff;color:var(--n);padding:22px 20px;text-align:center;z-index:3}
+.tmc b{display:block;font-size:38px;font-weight:800;line-height:1.08;letter-spacing:-.01em}.tmc small{display:block;font-size:27px;font-weight:500;color:var(--mut);margin-top:6px}

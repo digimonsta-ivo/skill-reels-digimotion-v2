@@ -1,0 +1,44 @@
+{
+ "title": "Inti + sumber yang mengalir",
+ "use": "Satu inti (teks/logo) dengan 2-4 sumber yang mengalir ke inti.",
+ "origin": "v1",
+ "fields": "lines, core (teks atau path .png/.svg), nodes[{icon,label,at}], note[2], noteAt",
+ "variants": "3 atau 4 node",
+ "sample": {
+  "lines": [
+   "Semua",
+   "*terhubung*"
+  ],
+  "core": "AI",
+  "nodes": [
+   {
+    "icon": "news",
+    "label": "Artikel",
+    "at": "@.6"
+   },
+   {
+    "icon": "chat",
+    "label": "Ulasan",
+    "at": "@1"
+   },
+   {
+    "icon": "video",
+    "label": "Video",
+    "at": "@1.4"
+   },
+   {
+    "icon": "star",
+    "label": "Rating",
+    "at": "@1.8"
+   }
+  ],
+  "note": [
+   "Satu tempat",
+   "untuk semua"
+  ],
+  "noteAt": "@2.4"
+ },
+ "name": "hub",
+ "theme_hint": "dark",
+ "version": 1
+}

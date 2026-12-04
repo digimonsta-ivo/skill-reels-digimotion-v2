@@ -1,0 +1,42 @@
+{
+ "title": "Kisi 2x2",
+ "use": "Empat poin setara dengan ikon (fitur, nilai, kegiatan).",
+ "origin": "v1",
+ "fields": "lines, items[{icon,title,sub,at}] (4)",
+ "variants": "-",
+ "sample": {
+  "lines": [
+   "Empat",
+   "*keunggulan.*"
+  ],
+  "items": [
+   {
+    "icon": "shield",
+    "title": "Aman",
+    "sub": "terjamin",
+    "at": "@.5"
+   },
+   {
+    "icon": "clock",
+    "title": "Cepat",
+    "sub": "hari ini juga",
+    "at": "@.9"
+   },
+   {
+    "icon": "coin",
+    "title": "Hemat",
+    "sub": "harga pas",
+    "at": "@1.3"
+   },
+   {
+    "icon": "users",
+    "title": "Ramah",
+    "sub": "siap bantu",
+    "at": "@1.7"
+   }
+  ]
+ },
+ "name": "grid",
+ "theme_hint": "bright",
+ "version": 1
+}

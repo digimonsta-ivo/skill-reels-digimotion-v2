@@ -1,0 +1,38 @@
+{
+ "title": "Dulu vs sekarang (browser vs chat)",
+ "use": "Perubahan perilaku: tumpukan jendela browser lalu tanya-jawab dengan daftar centang.",
+ "origin": "v1",
+ "fields": "lines, before{label,at,urls[],icon,caption}, after{label,at,question,questionAt,items[{text,at}],mascot}",
+ "variants": "icon/mascot: path gambar atau nama ikon",
+ "sample": {
+  "lines": [
+   "Cara orang",
+   "*mencari*"
+  ],
+  "before": {
+   "at": "@.3",
+   "urls": [
+    "situs-a.com",
+    "situs-b.com",
+    "forum.id"
+   ]
+  },
+  "after": {
+   "at": "@2.2",
+   "question": "Mana yang terbaik?",
+   "items": [
+    {
+     "text": "Pilihan A",
+     "at": "@3.6"
+    },
+    {
+     "text": "Pilihan B",
+     "at": "@4"
+    }
+   ]
+  }
+ },
+ "name": "compare",
+ "theme_hint": "light",
+ "version": 1
+}

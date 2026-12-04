@@ -1,0 +1,36 @@
+{
+ "title": "Kartu tips bernomor",
+ "use": "2-3 langkah/tips dengan ilustrasi atau ikon.",
+ "origin": "v1",
+ "fields": "lines, items[{icon (path/nama ikon), title, body, at}]",
+ "variants": "2 atau 3 kartu",
+ "sample": {
+  "lines": [
+   "Tiga",
+   "*tips*"
+  ],
+  "items": [
+   {
+    "icon": "bulb",
+    "title": "Mulai kecil",
+    "body": "Satu langkah per hari",
+    "at": "@.5"
+   },
+   {
+    "icon": "clock",
+    "title": "Konsisten",
+    "body": "Jadwal tetap",
+    "at": "@1.2"
+   },
+   {
+    "icon": "chart",
+    "title": "Ukur",
+    "body": "Lihat hasilnya",
+    "at": "@1.9"
+   }
+  ]
+ },
+ "name": "tips",
+ "theme_hint": "light",
+ "version": 1
+}

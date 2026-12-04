@@ -1,0 +1,35 @@
+{
+ "title": "Pembuka dengan chip",
+ "use": "Pembuka: orang lepasan di depan bentuk warna + pill + 2-3 chip masalah/nilai.",
+ "origin": "v1",
+ "fields": "lines, image, imagePos, pill{text,icon,at}, warnAt, warns[], chipStyle (warn|good), chipIcon",
+ "variants": "chipStyle warn (masalah, goyang) | good (nilai positif)",
+ "sample": {
+  "lines": [
+   "Halo,",
+   "*selamat datang!*"
+  ],
+  "image": "sample/person.svg",
+  "imagePos": [
+   420,
+   820,
+   640
+  ],
+  "pill": {
+   "text": "Lokasi kami",
+   "icon": "pin",
+   "at": "@.8"
+  },
+  "chipStyle": "good",
+  "chipIcon": "heart",
+  "warnAt": "@1.4",
+  "warns": [
+   "Ramah",
+   "Cepat",
+   "Terpercaya"
+  ]
+ },
+ "name": "phook",
+ "theme_hint": "dark",
+ "version": 1
+}

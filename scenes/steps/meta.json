@@ -1,0 +1,39 @@
+{
+ "title": "Ponsel + langkah",
+ "use": "Cara pakai/beli di aplikasi: ponsel, 3 langkah, tanda selesai.",
+ "origin": "v1",
+ "fields": "lines, app, rows[3], button, items[{text,at}] (3), done, doneAt",
+ "variants": "-",
+ "sample": {
+  "lines": [
+   "Caranya",
+   "*gampang*"
+  ],
+  "app": "Aplikasi",
+  "rows": [
+   "Paket A",
+   "Paket B",
+   "Paket C"
+  ],
+  "button": "Bayar",
+  "items": [
+   {
+    "text": "Buka aplikasi",
+    "at": "@.5"
+   },
+   {
+    "text": "Pilih paket",
+    "at": "@1.1"
+   },
+   {
+    "text": "Bayar",
+    "at": "@1.7"
+   }
+  ],
+  "done": "Selesai!",
+  "doneAt": "@2.4"
+ },
+ "name": "steps",
+ "theme_hint": "light",
+ "version": 1
+}

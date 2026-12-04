@@ -1,0 +1,39 @@
+{
+ "title": "Produk + fitur + harga",
+ "use": "Satu produk lepasan dengan 2-4 keterangan fitur dan label harga.",
+ "origin": "v1 (baru)",
+ "fields": "lines, image, imagePos, imageAt, features[{icon,text,at}], price{label,text,at}",
+ "variants": "dengan/tanpa harga",
+ "sample": {
+  "lines": [
+   "Kenalan dengan",
+   "*produk baru*"
+  ],
+  "image": "sample/product.svg",
+  "features": [
+   {
+    "icon": "shield",
+    "text": "Tahan lama",
+    "at": "@.7"
+   },
+   {
+    "icon": "drop",
+    "text": "Anti air",
+    "at": "@1.1"
+   },
+   {
+    "icon": "coin",
+    "text": "Hemat",
+    "at": "@1.5"
+   }
+  ],
+  "price": {
+   "label": "Mulai",
+   "text": "Rp99rb",
+   "at": "@2.1"
+  }
+ },
+ "name": "product",
+ "theme_hint": "light",
+ "version": 1
+}

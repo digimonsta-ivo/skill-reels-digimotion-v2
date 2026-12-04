@@ -1,0 +1,27 @@
+{
+ "title": "Pembuka foto + judul",
+ "use": "Pembuka umum: orang lepasan + judul; opsional kotak pencarian, judul kedua, balon chat, chip.",
+ "origin": "v1",
+ "fields": "lines, image, imagePos, tag, search{text,strikeAt}, swap{lines,at,pill,pillAt}, bubble{text,at}, chip{text,at}",
+ "variants": "polos | +search | +swap | +bubble | +chip",
+ "sample": {
+  "lines": [
+   "Cari jawaban",
+   "*di mana?*"
+  ],
+  "image": "sample/person.svg",
+  "imagePos": [
+   300,
+   760,
+   760
+  ],
+  "tag": "Contoh",
+  "bubble": {
+   "text": "Ada rekomendasi?",
+   "at": "@1.5"
+  }
+ },
+ "name": "hook",
+ "theme_hint": "dark",
+ "version": 1
+}

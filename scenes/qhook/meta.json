@@ -1,0 +1,36 @@
+{
+ "title": "Pembuka foto kartu + notifikasi",
+ "use": "Pembuka masalah sehari-hari: foto dalam kartu, notifikasi, meter yang menyusut, chip aktivitas.",
+ "origin": "v1",
+ "fields": "lines, image, toast{text,at,from}, drainEnd, meter, chips[{text,at}]",
+ "variants": "-",
+ "sample": {
+  "lines": [
+   "Kuota cepat",
+   "*habis?*"
+  ],
+  "image": "sample/person.svg",
+  "toast": {
+   "text": "Sisa kuota 2%",
+   "at": "@.6"
+  },
+  "drainEnd": "@2.2",
+  "chips": [
+   {
+    "text": "Video",
+    "at": "@1"
+   },
+   {
+    "text": "Musik",
+    "at": "@1.4"
+   },
+   {
+    "text": "Game",
+    "at": "@1.8"
+   }
+  ]
+ },
+ "name": "qhook",
+ "theme_hint": "dark",
+ "version": 1
+}

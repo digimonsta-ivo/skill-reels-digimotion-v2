@@ -1,0 +1,7 @@
+/* quote */
+.qmark{left:70px;font-size:300px;font-weight:800;line-height:1;color:var(--acc);font-family:Georgia,serif;transform-origin:20% 60%}
+.qtxt{left:84px;width:912px;font-size:60px;font-weight:800;line-height:1.16;letter-spacing:-.02em}
+.qblob{border-radius:30%;background:linear-gradient(150deg,var(--o2),var(--o));opacity:.92}
+.qname{left:84px;top:1290px;max-width:560px;border-radius:40px;background:#fff;color:var(--n);padding:26px 36px;transform-origin:0 50%;z-index:3}
+.qname b{display:block;font-size:44px;font-weight:800;letter-spacing:-.01em}.qname small{display:block;font-size:30px;font-weight:500;color:var(--mut);margin-top:4px}
+.qstar{left:84px;top:1205px;display:flex;gap:8px;z-index:3}

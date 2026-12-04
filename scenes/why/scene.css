@@ -1,0 +1,8 @@
+/* why */
+.wnum{left:84px;top:290px;font-size:270px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--o)}
+.wlab{left:84px;top:580px;width:912px;font-size:56px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.wcard{left:84px;width:912px;height:172px;border-radius:52px;background:#fff;color:var(--n);display:flex;align-items:center;gap:30px;padding:0 36px}
+.wcard span{width:100px;height:100px;border-radius:30px;background:var(--n);display:flex;align-items:center;justify-content:center;flex:none}
+.wcard b{font-size:44px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.wres{left:84px;width:912px;top:1210px;display:flex;gap:24px}
+.wres .pill{flex:1;height:120px;gap:14px;font-size:42px;color:#fff;background:linear-gradient(135deg,var(--o2),var(--o));box-shadow:0 16px 40px color-mix(in srgb,var(--o) 35%,transparent)}

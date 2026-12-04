@@ -1,0 +1,6 @@
+/* uses */
+.ucard{left:84px;width:912px;height:290px;border-radius:60px;background:#fff;overflow:hidden;display:flex;align-items:center}
+.ucard img{width:400px;height:290px;object-fit:cover;flex:none;transform-origin:50% 50%}
+.ut{display:flex;align-items:center;gap:24px;padding:0 36px;color:var(--n)}
+.ut span{width:96px;height:96px;border-radius:30px;background:linear-gradient(135deg,var(--o),var(--o2));display:flex;align-items:center;justify-content:center;flex:none}
+.ut b{font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-.01em}

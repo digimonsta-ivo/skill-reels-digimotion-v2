@@ -1,0 +1,7 @@
+/* tips */
+.tip{left:84px;width:912px;height:292px;border-radius:64px;display:flex;align-items:center}
+.tip .il{width:290px;height:100%;display:flex;align-items:center;justify-content:center;flex:none}
+.tip .il .tim{max-width:215px;max-height:225px}
+.tip h3{font-size:46px;font-weight:800;line-height:1.02;letter-spacing:-.016em;color:var(--n)}
+.tip p{font-size:31px;font-weight:500;line-height:1.22;margin-top:16px;color:var(--mut)}
+.tip .no{right:-14px;top:-22px;width:86px;height:86px;border-radius:26px;color:#fff;font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center}

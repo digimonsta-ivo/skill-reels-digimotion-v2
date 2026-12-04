@@ -1,0 +1,6 @@
+/* services */
+.srv{left:84px;width:912px;height:172px;border-radius:52px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 3px rgba(255,255,255,.16);display:flex;align-items:center;gap:30px;padding:0 36px;backdrop-filter:blur(6px)}
+.srv span{width:104px;height:104px;border-radius:32px;background:var(--o);display:flex;align-items:center;justify-content:center;flex:none}
+.srv b{display:block;font-size:46px;font-weight:800;letter-spacing:-.02em}.srv small{display:block;font-size:32px;font-weight:500;opacity:.75;margin-top:4px}
+.shad{height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0))}
+.sblob{border-radius:42% 58% 50% 50%;background:linear-gradient(150deg,var(--y),var(--po));opacity:.9}

@@ -1,0 +1,21 @@
+{
+ "title": "Penutup",
+ "use": "Logo, ajakan, tombol CTA, alamat web, tagline.",
+ "origin": "v1",
+ "fields": "lines, linesAt, cta, ctaAt, url, urlAt, tagline, logo (default brand.logo.light)",
+ "variants": "dengan/tanpa url",
+ "sample": {
+  "lines": [
+   "Siap",
+   "*mulai?*"
+  ],
+  "cta": "Hubungi kami hari ini",
+  "ctaAt": "@1",
+  "url": "contoh.com",
+  "urlAt": "@1.5",
+  "tagline": "@contoh"
+ },
+ "name": "end",
+ "theme_hint": "cover",
+ "version": 1
+}

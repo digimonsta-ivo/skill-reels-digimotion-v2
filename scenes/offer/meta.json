@@ -1,0 +1,29 @@
+{
+ "title": "Kartu penawaran",
+ "use": "Promo/paket: angka besar menghitung naik, masa berlaku, harga, stiker.",
+ "origin": "v1",
+ "fields": "tag, tagAt, lines, icon, amountLabel, gb (angka), unit, gbAt, labels[2], days, daysAt, price, priceAt, badge[2], badgeAt, source",
+ "variants": "-",
+ "sample": {
+  "tag": "Promo",
+  "tagAt": "@.2",
+  "lines": [
+   "Paket",
+   "*hemat*"
+  ],
+  "gb": 25,
+  "gbAt": "@.8",
+  "days": "30 hari",
+  "daysAt": "@1.6",
+  "price": "Rp50rb",
+  "priceAt": "@2",
+  "badge": [
+   "Hemat",
+   "20%"
+  ],
+  "badgeAt": "@2.4"
+ },
+ "name": "offer",
+ "theme_hint": "bright",
+ "version": 1
+}

@@ -1,0 +1,6 @@
+/* rank */
+.rank{left:114px;top:680px;width:852px;border-radius:72px;background:linear-gradient(165deg,#fff,var(--t1));padding:52px 56px 56px}
+.rank .hd{display:flex;align-items:center;gap:22px;font-size:44px;font-weight:800;color:var(--n)}
+.rank .hd span{width:84px;height:84px;border-radius:24px;color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;flex:none}
+.rw{display:flex;align-items:center;height:118px;margin-top:22px;border-radius:34px;background:#fff;padding:0 34px;font-size:42px;font-weight:800;color:var(--n);box-shadow:0 8px 24px color-mix(in srgb,var(--b) 12%,transparent)}
+.rw.you{height:130px;border-radius:38px;background:var(--t2);border:4px dashed var(--o);font-size:46px;color:var(--o);box-shadow:none}

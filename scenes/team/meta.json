@@ -1,0 +1,36 @@
+{
+ "title": "Tim / tokoh",
+ "use": "2-3 orang lepasan berdampingan dengan nama dan peran.",
+ "origin": "v1 (baru)",
+ "fields": "lines, people[{image,name,role,at}] (2-3)",
+ "variants": "2 atau 3 orang",
+ "sample": {
+  "lines": [
+   "Kenalan dengan",
+   "*tim kami*"
+  ],
+  "people": [
+   {
+    "image": "sample/person.svg",
+    "name": "Budi",
+    "role": "Pendiri",
+    "at": "@.5"
+   },
+   {
+    "image": "sample/person2.svg",
+    "name": "Sari",
+    "role": "Desainer",
+    "at": "@1"
+   },
+   {
+    "image": "sample/person.svg",
+    "name": "Andi",
+    "role": "Teknisi",
+    "at": "@1.5"
+   }
+  ]
+ },
+ "name": "team",
+ "theme_hint": "light",
+ "version": 1
+}

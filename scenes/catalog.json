@@ -1,0 +1,194 @@
+[
+ {
+  "name": "beforeafter",
+  "title": "Sebelum / sesudah",
+  "use": "Dua kolom: masalah (dicoret, redup) lalu solusi (masuk dari kanan, dicentang).",
+  "fields": "lines, before{label,items[{text,at}]}, after{label,at,items[{text,at}]}",
+  "variants": "label bebas (Dulu/Sekarang, Tanpa/Dengan)",
+  "theme_hint": "dark"
+ },
+ {
+  "name": "compare",
+  "title": "Dulu vs sekarang (browser vs chat)",
+  "use": "Perubahan perilaku: tumpukan jendela browser lalu tanya-jawab dengan daftar centang.",
+  "fields": "lines, before{label,at,urls[],icon,caption}, after{label,at,question,questionAt,items[{text,at}],mascot}",
+  "variants": "icon/mascot: path gambar atau nama ikon",
+  "theme_hint": "light"
+ },
+ {
+  "name": "end",
+  "title": "Penutup",
+  "use": "Logo, ajakan, tombol CTA, alamat web, tagline.",
+  "fields": "lines, linesAt, cta, ctaAt, url, urlAt, tagline, logo (default brand.logo.light)",
+  "variants": "dengan/tanpa url",
+  "theme_hint": "cover"
+ },
+ {
+  "name": "event",
+  "title": "Undangan acara",
+  "use": "Acara/promo bertanggal: label, judul, tanggal besar, jam/tempat, ajakan.",
+  "fields": "tag, lines, date{dow,day,month}, dateAt, note, rows[{icon,text,at}], cta, ctaAt",
+  "variants": "dengan/tanpa note dan cta",
+  "theme_hint": "dark"
+ },
+ {
+  "name": "grid",
+  "title": "Kisi 2x2",
+  "use": "Empat poin setara dengan ikon (fitur, nilai, kegiatan).",
+  "fields": "lines, items[{icon,title,sub,at}] (4)",
+  "variants": "-",
+  "theme_hint": "bright"
+ },
+ {
+  "name": "hook",
+  "title": "Pembuka foto + judul",
+  "use": "Pembuka umum: orang lepasan + judul; opsional kotak pencarian, judul kedua, balon chat, chip.",
+  "fields": "lines, image, imagePos, tag, search{text,strikeAt}, swap{lines,at,pill,pillAt}, bubble{text,at}, chip{text,at}",
+  "variants": "polos | +search | +swap | +bubble | +chip",
+  "theme_hint": "dark"
+ },
+ {
+  "name": "hub",
+  "title": "Inti + sumber yang mengalir",
+  "use": "Satu inti (teks/logo) dengan 2-4 sumber yang mengalir ke inti.",
+  "fields": "lines, core (teks atau path .png/.svg), nodes[{icon,label,at}], note[2], noteAt",
+  "variants": "3 atau 4 node",
+  "theme_hint": "dark"
+ },
+ {
+  "name": "intro",
+  "title": "Perkenalan brand",
+  "use": "Kenalkan brand: ikon/logo besar, nama, lencana keunggulan, 2 sektor.",
+  "fields": "mark, brandName, nameAt, badge[small,teks], badgeAt, sectors[{text,at}], source",
+  "variants": "-",
+  "theme_hint": "bright"
+ },
+ {
+  "name": "locate",
+  "title": "Lokasi bertingkat",
+  "use": "Alamat/wilayah dari besar ke kecil, pin jatuh di tingkat terakhir, chip \"dekat dengan\".",
+  "fields": "lines, levels[{kind,name,at}], nearLabel, near[{icon,text,at}]",
+  "variants": "2-4 tingkat; near opsional 0-3",
+  "theme_hint": "light"
+ },
+ {
+  "name": "offer",
+  "title": "Kartu penawaran",
+  "use": "Promo/paket: angka besar menghitung naik, masa berlaku, harga, stiker.",
+  "fields": "tag, tagAt, lines, icon, amountLabel, gb (angka), unit, gbAt, labels[2], days, daysAt, price, priceAt, badge[2], badgeAt, source",
+  "variants": "-",
+  "theme_hint": "bright"
+ },
+ {
+  "name": "phook",
+  "title": "Pembuka dengan chip",
+  "use": "Pembuka: orang lepasan di depan bentuk warna + pill + 2-3 chip masalah/nilai.",
+  "fields": "lines, image, imagePos, pill{text,icon,at}, warnAt, warns[], chipStyle (warn|good), chipIcon",
+  "variants": "chipStyle warn (masalah, goyang) | good (nilai positif)",
+  "theme_hint": "dark"
+ },
+ {
+  "name": "product",
+  "title": "Produk + fitur + harga",
+  "use": "Satu produk lepasan dengan 2-4 keterangan fitur dan label harga.",
+  "fields": "lines, image, imagePos, imageAt, features[{icon,text,at}], price{label,text,at}",
+  "variants": "dengan/tanpa harga",
+  "theme_hint": "light"
+ },
+ {
+  "name": "qhook",
+  "title": "Pembuka foto kartu + notifikasi",
+  "use": "Pembuka masalah sehari-hari: foto dalam kartu, notifikasi, meter yang menyusut, chip aktivitas.",
+  "fields": "lines, image, toast{text,at,from}, drainEnd, meter, chips[{text,at}]",
+  "variants": "-",
+  "theme_hint": "dark"
+ },
+ {
+  "name": "quote",
+  "title": "Testimoni",
+  "use": "Kutipan pelanggan/tokoh: kalimat muncul per kata, orang lepasan, kartu nama, opsional bintang.",
+  "fields": "lines (opsional), quote, at, quoteDur, author, nameAt, role, image, imagePos, stars",
+  "variants": "dengan/tanpa judul, bintang",
+  "theme_hint": "light"
+ },
+ {
+  "name": "rank",
+  "title": "Daftar peringkat + brand penonton",
+  "use": "Daftar rekomendasi berbintang, brand penonton di baris terakhir dengan tanda tanya.",
+  "fields": "lines, title, items[], you, youAt, shakeAt",
+  "variants": "-",
+  "theme_hint": "light"
+ },
+ {
+  "name": "services",
+  "title": "Daftar poin + gambar lepasan",
+  "use": "2-4 layanan/kegiatan + objek atau orang lepasan.",
+  "fields": "lines, items[{icon,title,sub,at}], image, imagePos, imageAt, imageFrom (right|bottom), itemWidth",
+  "variants": "imageFrom right (objek masuk menyamping) | bottom (orang naik dari bawah)",
+  "theme_hint": "dark"
+ },
+ {
+  "name": "stat",
+  "title": "Angka besar + cincin",
+  "use": "Satu data utama dengan cincin progres, opsional kartu dan sumber.",
+  "fields": "lines, value, prefix, suffix, decimals, ring, at, landAt, label[], card{icon,title,sub,at}, source",
+  "variants": "dengan/tanpa kartu",
+  "theme_hint": "bright"
+ },
+ {
+  "name": "statement",
+  "title": "Pernyataan + kata besar",
+  "use": "Pesan kunci: judul kecil (baris terakhir bisa dicoret) + 1-3 kata besar + orang lepasan.",
+  "fields": "lines, strikeAt, words[{text,at}] (maks 3), image, imagePos, landmark (path gambar siluet, opsional)",
+  "variants": "dengan/tanpa coretan, landmark",
+  "theme_hint": "bright"
+ },
+ {
+  "name": "steps",
+  "title": "Ponsel + langkah",
+  "use": "Cara pakai/beli di aplikasi: ponsel, 3 langkah, tanda selesai.",
+  "fields": "lines, app, rows[3], button, items[{text,at}] (3), done, doneAt",
+  "variants": "-",
+  "theme_hint": "light"
+ },
+ {
+  "name": "team",
+  "title": "Tim / tokoh",
+  "use": "2-3 orang lepasan berdampingan dengan nama dan peran.",
+  "fields": "lines, people[{image,name,role,at}] (2-3)",
+  "variants": "2 atau 3 orang",
+  "theme_hint": "light"
+ },
+ {
+  "name": "timeline",
+  "title": "Linimasa",
+  "use": "Sejarah/tonggak brand: 2-4 tahun dengan judul singkat.",
+  "fields": "lines, items[{year,title,sub,at}]",
+  "variants": "2-4 titik",
+  "theme_hint": "dark"
+ },
+ {
+  "name": "tips",
+  "title": "Kartu tips bernomor",
+  "use": "2-3 langkah/tips dengan ilustrasi atau ikon.",
+  "fields": "lines, items[{icon (path/nama ikon), title, body, at}]",
+  "variants": "2 atau 3 kartu",
+  "theme_hint": "light"
+ },
+ {
+  "name": "uses",
+  "title": "Tiga kartu foto horizontal",
+  "use": "Tiga kegunaan, tiap kartu foto + ikon + label (foto boleh persegi di kartu).",
+  "fields": "lines, items[{image,icon,text,at}]",
+  "variants": "-",
+  "theme_hint": "light"
+ },
+ {
+  "name": "why",
+  "title": "Angka pengalaman + alasan",
+  "use": "Tahun/jumlah besar, 2 kartu alasan, 2 hasil.",
+  "fields": "num, numAt, numLabel, items[{icon,text,at}], results[{icon,text,at}]",
+  "variants": "-",
+  "theme_hint": "light"
+ }
+]
