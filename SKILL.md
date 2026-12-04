@@ -7,7 +7,7 @@ description: Reels Digimotion - buat video reels / video pendek vertikal (9:16, 
 
 Hasil akhir: MP4 sesuai platform (default 1080x1920, rekomendasi 60 detik dalam rentang 45-75 detik). Isi video ada di `reel.json` + `vo.txt`; tampilan brand ada di `brand.json`. Animasi, musik, dan efek suara mengikuti kata yang diucapkan, jadi revisi cukup ganti teks lalu `build`.
 
-> Status: v1. Engine generik sendiri (`engine/`, `scripts/`), pustaka **24 adegan** (`scenes/CATALOG.md`) yang bertambah lewat GitHub.
+> Status: v2 (latar dinamis, motif logo bergerak, font headline/isi terpisah). Engine generik sendiri (`engine/`, `scripts/`), pustaka **24 adegan** (`scenes/CATALOG.md`) yang bertambah lewat GitHub.
 
 ```
 SK=~/.claude/skills/skill-reels-digimotion/scripts/reel.py
@@ -38,7 +38,7 @@ python3 $SK check <proyek>/scenes/<nama> | promote <nama> [--share --yes] | cata
 | Tempo | `"tempo": "auto"` (tidak tergesa, tidak lambat) |
 | Font | **Rethink Sans family** (Google Fonts, OFL, bebas komersial; variable 400–800, file `engine/assets/RethinkSans.ttf`): **headline ExtraBold 800** (tracking -0,02em), **isi Medium 500**, label/tombol SemiBold 600. Pilihan lain lewat `brand.json` `"font"`: satu font untuk semua, atau **font berbeda untuk headline dan isi** (file brand sendiri atau nama Google Font apa pun, diunduh otomatis saat build). Lihat bagian Font di bawah |
 | Latar | **Kaya (gaya SAMA)**: mesh gradient 4-5 cahaya berwarna kontras yang bergerak pelan + motif kotak membulat berputar + tekstur grain halus. Dibuat otomatis dari palet. Atur di `brand.json`: `"background": "rich"` (default) / `"soft"` / `"flat"`, `"motif": false`, `"grain": false`; tema khusus boleh punya `blobs` sendiri |
-| Motif latar | `"motif": "squares"` (kotak membulat berputar, default) atau **`"logo"`: elemen/simbol logo brand sendiri** (`logo.mark` atau `motif_image`, PNG transparan/SVG) sebagai siluet sangat tipis (opacity .05 gelap / .035 terang), komposisinya bergantian per adegan: potongan raksasa di sudut, pola kecil berulang, trio melayang. Simbol putih di dalam kotak berwarna: `"motif_mask": "luminance"`. Tidak diputar kecuali `"motif_spin": true` (banyak guideline melarang logo diputar). Lihat `references/visual.md` |
+| Motif latar | `"motif": "squares"` (kotak membulat berputar, default) atau **`"logo"`: elemen/simbol logo brand sendiri** (`logo.mark` atau `motif_image`, PNG transparan/SVG) sebagai siluet sangat tipis (opacity .08 gelap / .055 terang, rata-rata lebih tipis karena kilau), **bergerak dinamis** dan komposisinya bergantian per adegan: kawanan logo melayang dengan parallax, potongan raksasa di sudut, gema/riak yang membesar lalu memudar, pola kecil berulang, trio melayang; semuanya diberi kilau yang menyapu pelan dan muncul halus saat adegan mulai. Simbol putih di dalam kotak berwarna: `"motif_mask": "luminance"`. Tidak diputar kecuali `"motif_spin": true` (banyak guideline melarang logo diputar). Lihat `references/visual.md` |
 | Musik | Musik sintetis bawaan, "optimis tapi korporat", bebas royalti |
 | Durasi | **Rekomendasi 60 detik** (naskah sekitar 130-140 kata); rentang yang diterima 45-75 detik (110-150 kata) |
 | Gambar | **Lepasan**: orang/objek berupa PNG transparan yang berdiri bebas di atas latar tema, tanpa bingkai, kartu foto, atau sudut membulat. Latar dihapus langsung oleh Claude di Pixelcut tanpa bertanya (`references/visual.md`) |

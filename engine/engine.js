@@ -83,15 +83,21 @@ function build() {
     el.style.setProperty('--ink', th.ink); el.style.setProperty('--acc', th.acc);
     const M = BRAND.motif || { type: 'none' }, lt = th.kind === 'light', mc = lt ? th.ink : '#fff';
     el.innerHTML = '<div class="bg"></div>' + (BRAND.grain ? '<div class="gr"></div>' : '') + '<div class="a dm"' + (M.type === 'none' ? ' style="display:none"' : '') + '></div>';
-    if (M.type === 'logo') {        // elemen logo brand sebagai motif latar: siluet satu warna yang sangat tipis
-      // komposisi bergantian per adegan supaya tidak monoton: potongan raksasa di sudut, pola kecil berulang, trio melayang
-      const LAY = ['giant', 'pattern', 'trio'], lay = M.layout && M.layout !== 'auto' ? M.layout : LAY[i % 3];
-      const op = M.opacity || (lt ? .035 : .05), mm = M.mask === 'luminance' ? 'luminance' : 'alpha';
-      const msk = (sz, rep) => `-webkit-mask:url('${M.image}') ${rep ? '0 0/' + sz + 'px ' + sz + 'px repeat' : 'center/contain no-repeat'};mask:url('${M.image}') ${rep ? '0 0/' + sz + 'px ' + sz + 'px space' : 'center/contain no-repeat'};mask-mode:${mm};-webkit-mask-source-type:${mm};background:${mc}`;
-      const box = (z, x, y, k, j) => `<i class="lm" data-i="${j}" data-l="${lay}" style="position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;opacity:${op * k};${msk(z)}"></i>`;
-      $('.dm', el).innerHTML = lay === 'giant' ? box(2300, 420, 560, 1.15, 0)
-        : lay === 'pattern' ? `<i class="lm" data-i="0" data-l="pattern" style="position:absolute;left:-1100px;top:-1500px;width:2200px;height:3000px;opacity:${op * .6};${msk(170, 1)}"></i>`
-        : [[1150, 280, 440, 1], [560, -500, -640, .75], [340, -300, 560, .55]].map(([z, x, y, k], j) => box(z, x, y, k, j)).join('');
+    if (M.type === 'logo') {        // elemen logo brand sebagai motif latar: siluet satu warna yang sangat tipis, tapi hidup
+      // komposisi bergantian per adegan: kawanan melayang (parallax), raksasa di sudut, gema/riak, pola berulang, trio.
+      // Semua bentuk diberi kilau (sheen) yang menyapu pelan dan muncul halus saat adegan mulai.
+      const LAY = ['flock', 'giant', 'echo', 'pattern', 'trio'], lay = M.layout && M.layout !== 'auto' ? M.layout : LAY[i % LAY.length];
+      const op = M.opacity || (lt ? .055 : .08), mm = M.mask === 'luminance' ? 'luminance' : 'alpha';
+      const sheen = `background:linear-gradient(115deg,color-mix(in srgb,${mc} 45%,transparent) 38%,${mc} 50%,color-mix(in srgb,${mc} 45%,transparent) 62%);background-size:300% 100%`;
+      const msk = (sz, rep) => `-webkit-mask:url('${M.image}') ${rep ? '0 0/' + sz + 'px ' + sz + 'px repeat' : 'center/contain no-repeat'};mask:url('${M.image}') ${rep ? '0 0/' + sz + 'px ' + sz + 'px space' : 'center/contain no-repeat'};mask-mode:${mm};-webkit-mask-source-type:${mm};${sheen}`;
+      const el2 = (z, x, y, k, j, d = '') => `<i class="lm" data-i="${j}" data-l="${lay}" data-o="${op * k}" data-z="${z}" ${d} style="position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;opacity:0;${msk(z)}"></i>`;
+      const R = n => { let x = Math.sin(n * 91.7 + i * 13.3) * 43758.5; return x - Math.floor(x); };   // acak tetap (deterministik per adegan)
+      $('.dm', el).innerHTML = lay === 'giant' ? el2(2300, 420, 560, 1.15, 0)
+        : lay === 'pattern' ? `<i class="lm" data-i="0" data-l="pattern" data-o="${op * .6}" style="position:absolute;left:-1100px;top:-1500px;width:2200px;height:3000px;opacity:0;${msk(170, 1)}"></i>`
+        : lay === 'flock' ? Array.from({ length: 9 }, (_, j) => { const d = .35 + .65 * R(j), z = Math.round(110 + 330 * d);
+            return el2(z, 0, 0, .45 + .75 * d, j, `data-x0="${Math.round(R(j + 20) * 2000)}" data-y0="${Math.round(-820 + 1640 * (j + R(j + 40) * .6) / 9.6)}" data-v="${(18 + 46 * d).toFixed(1)}"`); }).join('')
+        : lay === 'echo' ? Array.from({ length: 4 }, (_, j) => el2(1000, 180, 330, 1.6, j)).join('')
+        : [[1150, 280, 440, 1], [560, -500, -640, .75], [340, -300, 560, .55]].map(([z, x, y, k], j) => el2(z, x, y, k, j)).join('');
     } else {                        // motif kotak membulat berputar (gaya SAMA); di tema terang memakai warna teks tipis
       let q = '<svg width="10" height="10">';
       [1500, 1160, 860, 580].forEach((z, k) => q += `<rect class="dq" data-i="${k}" x="${-z / 2}" y="${-z / 2}" width="${z}" height="${z}" rx="${z * .24}" fill="${mc}" fill-opacity="${lt ? .025 : .045}" stroke="${mc}" stroke-opacity="${lt ? .07 : .10}" stroke-width="3"/>`);
@@ -123,10 +129,21 @@ function render(t) {
     $('.bg', s.el).style.background = keep ? 'none' : mesh(s.th.bg, t);
     $('.dm', s.el).style.opacity = keep ? 0 : 1;
     const gr = $('.gr', s.el); if (gr) gr.style.display = keep ? 'none' : 'block';
-    $$('.lm', s.el).forEach(q => { const j = +q.dataset.i, l = q.dataset.l, sp = BRAND.motif.spin;
-      q.style.transform = l === 'pattern' ? `rotate(-14deg) translate(${(t * 6) % 170}px,${(t * 4) % 170}px)`
-        : l === 'giant' ? `translate(${Math.sin(t * .2) * 30}px,${Math.cos(t * .17) * 36}px) rotate(${sp ? t * 1.5 : -8 + Math.sin(t * .2) * 3}deg) scale(${1 + .03 * Math.sin(t * .4)})`
-        : `translate(${Math.sin(t * .3 + j * 2) * 24}px,${Math.cos(t * .25 + j * 1.6) * 30}px) rotate(${sp ? t * (j % 2 ? -3 : 3) : Math.sin(t * .25 + j) * 4}deg) scale(${1 + .025 * Math.sin(t * .6 + j)})`; });
+    const lt0 = t - s.T, fin = Math.min(1, Math.max(0, lt0 / .9)), ease = 1 - Math.pow(1 - fin, 3);   // motif muncul halus di awal adegan
+    $$('.lm', s.el).forEach(q => { const j = +q.dataset.i, l = q.dataset.l, sp = BRAND.motif.spin, o = +q.dataset.o, z = +q.dataset.z || 0;
+      q.style.backgroundPosition = `${(((t * .07 + j * .23) % 1.4) - .2) * -100 + 100}% 0`;       // kilau menyapu pelan
+      let tr, k = 1;
+      if (l === 'pattern') tr = `rotate(-14deg) translate(${(t * 6) % 170}px,${(t * 4) % 170}px)`;
+      else if (l === 'giant') tr = `translate(${Math.sin(t * .2) * 30}px,${Math.cos(t * .17) * 36}px) rotate(${sp ? t * 1.5 : -8 + Math.sin(t * .2) * 3}deg) scale(${(.92 + .08 * ease) * (1 + .03 * Math.sin(t * .4))})`;
+      else if (l === 'flock') {        // kawanan: besar = dekat = cepat & lebih jelas; kecil = jauh = lambat & samar (parallax)
+        const span = 1080 + 2 * z, x = ((+q.dataset.x0 + t * +q.dataset.v) % span + span) % span - 540 - z / 2;
+        tr = `translate(${x}px,${+q.dataset.y0 - x * .12 + Math.sin(t * .7 + j * 1.9) * 14}px) rotate(${sp ? t * 4 : -6 + Math.sin(t * .5 + j) * 3}deg)`;
+        k = Math.min(1, (540 + z - Math.abs(x)) / 260);                                                  // pudar di tepi layar
+      } else if (l === 'echo') {       // gema/riak: salinan logo membesar dari satu titik lalu memudar, bergantian
+        const ph = (t * .16 + j / 4) % 1;
+        tr = `scale(${.25 + ph * 2.1}) rotate(${sp ? t * 3 : -6}deg)`; k = Math.sin(Math.PI * ph) * (1 - ph * .4);
+      } else tr = `translate(${Math.sin(t * .3 + j * 2) * 24}px,${Math.cos(t * .25 + j * 1.6) * 30}px) rotate(${sp ? t * (j % 2 ? -3 : 3) : Math.sin(t * .25 + j) * 4}deg) scale(${(.9 + .1 * ease) * (1 + .025 * Math.sin(t * .6 + j))})`;
+      q.style.transform = tr; q.style.opacity = o * ease * k; });
     $$('.dq', s.el).forEach(q => q.setAttribute('transform', `rotate(${45 + t * (q.dataset.i % 2 ? -2.5 : 2.5)}) scale(${1 + .03 * Math.sin(t * 1.2 + +q.dataset.i)})`));
     if (i && !cut) clip(s.el, a + .1, s.org, t); else s.el.style.clipPath = 'none';
     s.update(t);

@@ -70,8 +70,8 @@ Latar boleh memakai elemen visual dari logo brand pengguna, supaya tiap brand pu
 1. Siapkan simbol saja (tanpa tulisan) sebagai PNG transparan atau SVG: dari file logo user, atau potong bagian simbol dari logo lengkap lalu rapikan dengan `cutout --kind icon`. Simpan di folder brand, isi `logo.mark` (atau `motif_image` untuk elemen lain, mis. pola/ornamen dari guideline).
 2. `brand.json`: `"motif": "logo"`. Opsi:
    - `"motif_mask": "alpha"` (default; bentuk dari transparansi) atau `"luminance"` (hanya bagian terang; untuk simbol putih di atas kotak berwarna).
-   - `"motif_layout": "auto"` (bergantian per adegan: `giant` potongan raksasa di sudut, `pattern` pola kecil miring berulang, `trio` tiga ukuran melayang) atau salah satunya.
-   - `"motif_opacity"`: default .05 (tema gelap) / .035 (terang). Jangan di atas .1.
+   - `"motif_layout": "auto"` (bergantian per adegan) atau salah satu: `flock` kawanan 9 logo melayang menyeberang layar (besar = dekat = cepat, kecil = jauh = lambat, pudar di tepi), `giant` potongan raksasa di sudut yang bergeser pelan, `echo` gema/riak logo yang membesar dari satu titik lalu memudar bergantian, `pattern` pola kecil miring berulang, `trio` tiga ukuran melayang. Semua layout diberi kilau (sheen) yang menyapu pelan dan muncul halus di awal adegan, jadi latar tidak terasa seperti gambar tempelan.
+   - `"motif_opacity"`: default .08 (tema gelap) / .055 (terang); kilau membuat rata-ratanya sekitar separuh. Jangan di atas .14.
    - `"motif_spin": true` hanya bila guideline membolehkan logo diputar.
 3. Cek `gallery` atau `sheet`: motif harus nyaris tak disadari dari jauh, tidak membuat teks sulit dibaca, dan tidak terlihat seperti watermark. Bila terlalu ramai, turunkan opacity atau pakai satu layout (`giant`).
 4. Patuhi `logo.rules`. Bila guideline melarang logo diubah/dipakai sebagai pola, pakai `"motif": "squares"` dan beri tahu user.

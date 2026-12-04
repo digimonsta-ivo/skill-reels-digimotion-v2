@@ -243,7 +243,7 @@ def motif_cfg(proj, B):
     brand.json: "motif": "squares" | "logo" | "none" (true/false juga diterima), "motif_image" (simbol/elemen logo,
     PNG transparan atau SVG; default logo.mark), "motif_spin" (putar pelan; default false karena banyak guideline
     melarang logo diputar), "motif_opacity" (default .05 gelap / .035 terang; jangan lebih dari .1 agar tidak mengganggu),
-    "motif_layout": "auto" (bergantian per adegan) | "giant" | "pattern" | "trio",
+    "motif_layout": "auto" (bergantian per adegan) | "flock" | "giant" | "echo" | "pattern" | "trio",
     "motif_mask": "alpha" (bentuk dari transparansi PNG/SVG) | "luminance" (bagian terang saja; untuk simbol putih di dalam kotak berwarna)."""
     m = B.get('motif', 'squares')
     if m is True:
@@ -497,7 +497,7 @@ def update(quiet=False):
     before = set(scene_dirs())
     if not os.path.isdir(os.path.join(SKILL, '.git')):
         if not quiet:
-            print('Skill ini bukan hasil git clone, jadi tidak bisa update otomatis. Pasang ulang dengan:\n  git clone https://github.com/digimonsta-ivo/skill-reels-digimotion ~/.claude/skills/skill-reels-digimotion')
+            print('Skill ini bukan hasil git clone, jadi tidak bisa update otomatis. Pasang ulang dengan:\n  git clone https://github.com/digimonsta-ivo/skill-reels-digimotion-v2 ~/.claude/skills/skill-reels-digimotion')
         return []
     r = subprocess.run(['git', '-C', SKILL, 'pull', '--ff-only', '-q'], capture_output=True, text=True, timeout=60)
     if r.returncode:

@@ -9,7 +9,7 @@
   check PATH                 periksa adegan (folder scenes/<nama>) sebelum masuk pustaka
   promote NAMA [--share --yes]  adegan khusus proyek -> pustaka lokal; --share = Pull Request ke repo bersama
   update                     ambil adegan terbaru dari GitHub (git pull) dan perbarui katalog
-  draft                      VO draft gratis (edge-tts Ardi) dari vo.txt, hanya untuk cek timing
+  draft                      VO draft gratis (edge-tts; reel.json "voice": "ardi" | "gadis") dari vo.txt, hanya untuk cek timing
   words VO.mp3 [--timings J] hitung waktu tiap kata (timings ElevenLabs, atau whisper bila tanpa --timings)
   cutout IN OUT              rapikan key visual transparan (--kind person|icon)
   build                      retime VO + musik + efek suara -> build/audio.*, siap preview
@@ -175,7 +175,7 @@ def draft():
     import edge_tts
 
     async def go():
-        c = edge_tts.Communicate(' '.join(script_tokens()), 'id-ID-ArdiNeural', rate='+4%', boundary='WordBoundary')
+        c = edge_tts.Communicate(' '.join(script_tokens()), {'gadis': 'id-ID-GadisNeural'}.get(str(json.load(open(P('reel.json'))).get('voice', 'ardi')).lower(), 'id-ID-ArdiNeural'), rate='+4%', boundary='WordBoundary')
         au, ws = bytearray(), []
         async for ch in c.stream():
             if ch['type'] == 'audio':
@@ -259,7 +259,7 @@ def retime(R):
     vo_end = idx[-1] / SR
     bar = 240 / R.get('music', {}).get('bpm', 104)
     end_bar = math.ceil((vo_end + .5) / bar)
-    total = round(end_bar * bar + 4, 2)
+    total = round(end_bar * bar + float(R.get('outro', 4)), 2)   # "outro": detik musik setelah bar terakhir VO (video pendek: 1.5-2)
     total = math.ceil(total * FPS) / FPS
     TL = dict(tempo=tempo, lead=lead, gaps=[g[:2] for g in gaps], words=nw, total=total, end_bar=end_bar, vo_end=round(float(vo_end), 2))
     json.dump(TL, open(P('build/timeline.json'), 'w'), ensure_ascii=False)
