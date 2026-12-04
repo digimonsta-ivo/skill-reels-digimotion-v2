@@ -33,7 +33,8 @@
     "color": "assets/logo_color.png",
     "light": "assets/logo_white.png",
     "dark": "assets/logo_color.png",
-    "rules": "Jangan diputar atau diberi bayangan."
+    "rules": "Jangan diputar atau diberi bayangan.",
+    "mark": "logo_mark.svg"
   },
   "themes": {
     "krem": {
@@ -78,6 +79,8 @@
     "file": null
   },
   "background": "rich",
-  "motif": true,
-  "grain": true
+  "motif": "logo",
+  "grain": true,
+  "motif_mask": "alpha",
+  "motif_layout": "auto"
 }

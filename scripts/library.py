@@ -140,6 +140,30 @@ def themes(B, pal, logos):
     return T
 
 
+def motif_cfg(proj, B):
+    """Motif latar: "squares" (kotak membulat berputar, default), "logo" (elemen/simbol logo brand), "none".
+    brand.json: "motif": "squares" | "logo" | "none" (true/false juga diterima), "motif_image" (simbol/elemen logo,
+    PNG transparan atau SVG; default logo.mark), "motif_spin" (putar pelan; default false karena banyak guideline
+    melarang logo diputar), "motif_opacity" (default .05 gelap / .035 terang; jangan lebih dari .1 agar tidak mengganggu),
+    "motif_layout": "auto" (bergantian per adegan) | "giant" | "pattern" | "trio",
+    "motif_mask": "alpha" (bentuk dari transparansi PNG/SVG) | "luminance" (bagian terang saja; untuk simbol putih di dalam kotak berwarna)."""
+    m = B.get('motif', 'squares')
+    if m is True:
+        m = 'squares'
+    if m is False or m == 'none' or B.get('background', 'rich') == 'flat':
+        return dict(type='none')
+    if m == 'logo':
+        img = B.get('motif_image') or (B.get('logo') or {}).get('mark')
+        if img and os.path.exists(os.path.join(proj, img)):
+            ext = os.path.splitext(img)[1].lower().lstrip('.')
+            mime = {'svg': 'image/svg+xml', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'webp': 'image/webp'}.get(ext, 'image/png')
+            # ditanam sebagai data URI: mask CSS butuh sumber satu origin, dan render membuka halaman lewat file://
+            uri = f'data:{mime};base64,' + base64.b64encode(open(os.path.join(proj, img), 'rb').read()).decode()
+            return dict(type='logo', image=uri, spin=bool(B.get('motif_spin')), opacity=B.get('motif_opacity'), layout=B.get('motif_layout', 'auto'), mask=B.get('motif_mask', 'alpha'))
+        print('PERINGATAN: motif "logo" butuh "motif_image" atau logo.mark (simbol logo, PNG transparan/SVG); memakai motif kotak.')
+    return dict(type='squares')
+
+
 # ------------------------------------------------------------------ bundel
 def scene_dirs(proj=None):
     """Pustaka skill, lalu adegan proyek (scenes/<nama>/) yang menimpa nama sama."""
@@ -168,7 +192,7 @@ def bundle(proj):
     if B.get('logo_width'):
         css += f':root{{--logo-w:{int(B["logo_width"])}px}}\n'
     open(os.path.join(proj, 'build', 'brand.css'), 'w').write(css)
-    BR = dict(name=B.get('name', ''), motif=B.get('motif', True) is not False and B.get('background', 'rich') != 'flat', grain=B.get('grain', True) is not False, logo=logos, themes=themes(B, pal, logos), palette=pal)
+    BR = dict(name=B.get('name', ''), motif=motif_cfg(proj, B), grain=B.get('grain', True) is not False, logo=logos, themes=themes(B, pal, logos), palette=pal)
     open(os.path.join(proj, 'build', 'brand.js'), 'w').write('window.BRAND=' + json.dumps(BR, ensure_ascii=False) + ';')
     D = scene_dirs(proj)
     js = [open(os.path.join(LIB, '_core.js')).read()]
@@ -263,7 +287,12 @@ def gallery(proj, brand=None, only=None, D=5.0):
     src = brand or os.path.join(SKILL, 'assets', 'brand.default.json')
     bdir = os.path.dirname(os.path.abspath(src))
     B = json.load(open(src))
-    for k in ('light', 'color', 'dark'):           # salin logo brand ke proyek
+    mi = B.get('motif_image')
+    if mi and os.path.exists(os.path.join(bdir, mi)):
+        os.makedirs(os.path.join(proj, 'assets', 'brand'), exist_ok=True)
+        shutil.copy(os.path.join(bdir, mi), os.path.join(proj, 'assets', 'brand', os.path.basename(mi)))
+        B['motif_image'] = 'assets/brand/' + os.path.basename(mi)
+    for k in ('light', 'color', 'dark', 'mark'):   # salin logo brand ke proyek
         v = (B.get('logo') or {}).get(k)
         if v and os.path.exists(os.path.join(bdir, v)):
             dst = os.path.join('assets', 'brand', os.path.basename(v))

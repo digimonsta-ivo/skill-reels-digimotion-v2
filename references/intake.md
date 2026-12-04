@@ -23,6 +23,7 @@ Cara pakai:
 | A8 | Gaya ilustrasi/visual: foto asli, ilustrasi 3D, flat, maskot? Ada aset resmi? | Opsional | Contoh gambar atau link aset resmi | "Yang bagus aja" → tunjukkan 2-3 opsi gaya |
 | A9 | Kalimat/klaim yang tidak boleh dipakai (legal, kompetitor, superlatif)? | Opsional | Daftar kata terlarang dan disclaimer wajib | — |
 | A10 | Penutup: CTA standar, alamat web, akun sosial? | Wajib | URL lengkap + 1 CTA ("Konsultasi gratis di …") | — |
+| A11 | Boleh pakai elemen/simbol logo sebagai motif latar yang samar? | Opsional | Ya (kirim simbol logo PNG transparan/SVG) / Tidak, pakai motif bawaan / Tidak pakai motif | Tidak dijawab → motif kotak bawaan. Ya → `"motif": "logo"`, `logo.mark`; cek `logo.rules` |
 
 ## Bagian B: Brief konten (setiap reels)
 

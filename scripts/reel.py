@@ -89,9 +89,13 @@ def new(folder, brand):
     bdir = os.path.dirname(os.path.abspath(brand))
     B = json.load(open(brand))
     for k, v in list((B.get('logo') or {}).items()):
-        if k in ('light', 'color', 'dark') and v and os.path.exists(os.path.join(bdir, v)):
+        if k in ('light', 'color', 'dark', 'mark') and v and os.path.exists(os.path.join(bdir, v)):
             shutil.copy(os.path.join(bdir, v), os.path.join(dst, 'assets', 'brand', os.path.basename(v)))
             B['logo'][k] = 'assets/brand/' + os.path.basename(v)
+    mi = B.get('motif_image')
+    if mi and os.path.exists(os.path.join(bdir, mi)):
+        shutil.copy(os.path.join(bdir, mi), os.path.join(dst, 'assets', 'brand', os.path.basename(mi)))
+        B['motif_image'] = 'assets/brand/' + os.path.basename(mi)
     f = (B.get('font') or {}).get('file')
     if f and os.path.exists(os.path.join(bdir, f)):
         shutil.copy(os.path.join(bdir, f), os.path.join(dst, 'assets', 'brand', os.path.basename(f)))

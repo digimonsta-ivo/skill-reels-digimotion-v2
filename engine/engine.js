@@ -81,11 +81,22 @@ function build() {
     s.org = c.origin || [[540, 1000], [860, 1300], [200, 1500], [700, 1000]][i % 4];
     const el = s.el = document.createElement('section'); el.className = 'sc';
     el.style.setProperty('--ink', th.ink); el.style.setProperty('--acc', th.acc);
-    el.innerHTML = '<div class="bg"></div>' + (BRAND.grain ? '<div class="gr"></div>' : '') + '<div class="a dm"' + (BRAND.motif ? '' : ' style="display:none"') + '></div>';
-    const lt = th.kind === 'light', mc = lt ? th.ink : '#fff';   // motif kotak berputar (gaya SAMA); di tema terang memakai warna teks tipis
-    let q = '<svg width="10" height="10">';
-    [1500, 1160, 860, 580].forEach((z, k) => q += `<rect class="dq" data-i="${k}" x="${-z / 2}" y="${-z / 2}" width="${z}" height="${z}" rx="${z * .24}" fill="${mc}" fill-opacity="${lt ? .025 : .045}" stroke="${mc}" stroke-opacity="${lt ? .07 : .10}" stroke-width="3"/>`);
-    $('.dm', el).innerHTML = q + '</svg>';
+    const M = BRAND.motif || { type: 'none' }, lt = th.kind === 'light', mc = lt ? th.ink : '#fff';
+    el.innerHTML = '<div class="bg"></div>' + (BRAND.grain ? '<div class="gr"></div>' : '') + '<div class="a dm"' + (M.type === 'none' ? ' style="display:none"' : '') + '></div>';
+    if (M.type === 'logo') {        // elemen logo brand sebagai motif latar: siluet satu warna yang sangat tipis
+      // komposisi bergantian per adegan supaya tidak monoton: potongan raksasa di sudut, pola kecil berulang, trio melayang
+      const LAY = ['giant', 'pattern', 'trio'], lay = M.layout && M.layout !== 'auto' ? M.layout : LAY[i % 3];
+      const op = M.opacity || (lt ? .035 : .05), mm = M.mask === 'luminance' ? 'luminance' : 'alpha';
+      const msk = (sz, rep) => `-webkit-mask:url('${M.image}') ${rep ? '0 0/' + sz + 'px ' + sz + 'px repeat' : 'center/contain no-repeat'};mask:url('${M.image}') ${rep ? '0 0/' + sz + 'px ' + sz + 'px space' : 'center/contain no-repeat'};mask-mode:${mm};-webkit-mask-source-type:${mm};background:${mc}`;
+      const box = (z, x, y, k, j) => `<i class="lm" data-i="${j}" data-l="${lay}" style="position:absolute;left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;opacity:${op * k};${msk(z)}"></i>`;
+      $('.dm', el).innerHTML = lay === 'giant' ? box(2300, 420, 560, 1.15, 0)
+        : lay === 'pattern' ? `<i class="lm" data-i="0" data-l="pattern" style="position:absolute;left:-1100px;top:-1500px;width:2200px;height:3000px;opacity:${op * .6};${msk(170, 1)}"></i>`
+        : [[1150, 280, 440, 1], [560, -500, -640, .75], [340, -300, 560, .55]].map(([z, x, y, k], j) => box(z, x, y, k, j)).join('');
+    } else {                        // motif kotak membulat berputar (gaya SAMA); di tema terang memakai warna teks tipis
+      let q = '<svg width="10" height="10">';
+      [1500, 1160, 860, 580].forEach((z, k) => q += `<rect class="dq" data-i="${k}" x="${-z / 2}" y="${-z / 2}" width="${z}" height="${z}" rx="${z * .24}" fill="${mc}" fill-opacity="${lt ? .025 : .045}" stroke="${mc}" stroke-opacity="${lt ? .07 : .10}" stroke-width="3"/>`);
+      $('.dm', el).innerHTML = q + '</svg>';
+    }
     const a = x => cueAt(x, s.T - .05);
     const r = SCENES[c.type](c, { s, at: a, T: s.T, end: s.end, exit: s.exit });
     el.insertAdjacentHTML('beforeend', r.html + (th.logo && !c.noLogo ? `<img class="a logo" src="${th.logo}">` : ''));
@@ -112,6 +123,10 @@ function render(t) {
     $('.bg', s.el).style.background = keep ? 'none' : mesh(s.th.bg, t);
     $('.dm', s.el).style.opacity = keep ? 0 : 1;
     const gr = $('.gr', s.el); if (gr) gr.style.display = keep ? 'none' : 'block';
+    $$('.lm', s.el).forEach(q => { const j = +q.dataset.i, l = q.dataset.l, sp = BRAND.motif.spin;
+      q.style.transform = l === 'pattern' ? `rotate(-14deg) translate(${(t * 6) % 170}px,${(t * 4) % 170}px)`
+        : l === 'giant' ? `translate(${Math.sin(t * .2) * 30}px,${Math.cos(t * .17) * 36}px) rotate(${sp ? t * 1.5 : -8 + Math.sin(t * .2) * 3}deg) scale(${1 + .03 * Math.sin(t * .4)})`
+        : `translate(${Math.sin(t * .3 + j * 2) * 24}px,${Math.cos(t * .25 + j * 1.6) * 30}px) rotate(${sp ? t * (j % 2 ? -3 : 3) : Math.sin(t * .25 + j) * 4}deg) scale(${1 + .025 * Math.sin(t * .6 + j)})`; });
     $$('.dq', s.el).forEach(q => q.setAttribute('transform', `rotate(${45 + t * (q.dataset.i % 2 ? -2.5 : 2.5)}) scale(${1 + .03 * Math.sin(t * 1.2 + +q.dataset.i)})`));
     if (i && !cut) clip(s.el, a + .1, s.org, t); else s.el.style.clipPath = 'none';
     s.update(t);
