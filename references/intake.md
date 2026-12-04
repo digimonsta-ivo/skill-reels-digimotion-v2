@@ -48,12 +48,12 @@ Cara pakai:
 
 ## Bagian C: Aset & referensi (setiap reels; simpan aset yang dipakai ulang ke `brand.json.assets`)
 
-Prinsip urutan sumber gambar: **stok milik brand/akun berbayar user → stok gratis bawaan skill (Pixabay, Unsplash, Pexels) → gambar AI → gambar HTML/ikon bawaan**. Stok gratis sudah termasuk di skill: jangan ditanyakan; yang ditanyakan hanya apakah user punya stok sendiri (C2). Jangan menyebut "gratis" atau nama penyedia stok bawaan ke user. Semua foto dipakai sebagai **gambar lepasan** (latar dihapus Claude langsung di Pixelcut, tanpa ditanyakan), bukan foto dalam bingkai: pilih foto satu subjek dengan tepi jelas (`references/visual.md`). Tanyakan dulu apa yang sudah dimiliki sebelum menghabiskan kredit.
+Prinsip urutan sumber gambar: **stok milik brand/akun berbayar user (C2) → stock image (C2 = Tidak) → gambar AI (C4) → gambar HTML/ikon bawaan**. **Selalu tanyakan C2.** Ke user cukup disebut **"stock image"**: jangan menyebut nama penyedia stok, baik di pertanyaan, pilihan, maupun laporan (keputusan user 2026-12-04). Pemilihan penyedia urusan internal skill (`references/visual.md`). Semua foto dipakai sebagai **gambar lepasan** (latar dihapus Claude otomatis dengan `removebg`, tanpa ditanyakan), bukan foto dalam bingkai. Tanyakan dulu apa yang sudah dimiliki sebelum menghabiskan kredit.
 
 | # | Pertanyaan | Wajib | Indikator jawaban baik | Jawaban samar → tanya lanjut |
 |---|---|---|---|---|
 | C1 | Apakah Anda akan menambah referensi (video/desain yang ingin ditiru gayanya)? | Opsional | Link/file + bagian yang disukai ("gerak teksnya", "warnanya", "tempo potongannya") | "Yang kayak gini" → "Bagian mana yang ingin diambil, dan apa yang tidak?" |
-| C2 | Punya stok gambar sendiri (foto produk, tim/kantor, ilustrasi, maskot, ikon) atau akun stok berbayar? | Wajib | **Tidak** → langsung pakai stok bawaan skill (`stock` + `removebg`, jalan tanpa browser), tanpa pertanyaan lanjutan. **Ya** → minta salah satu: unggah gambar di chat, atau kirim link penyimpanan (folder server, Google Drive, Dropbox, katalog aset web) | "Ada di drive" → "Mohon kirim link foldernya, atau unggah gambarnya di sini" |
+| C2 | Foto/gambar untuk video: punya stok gambar sendiri (foto produk, tim/kantor, ilustrasi, maskot) atau pakai stock image? | Wajib, selalu ditanyakan | **Pakai stock image** → Claude mencarikan sendiri (jangan sebut penyedianya). **Punya sendiri** → unggah gambar di chat, atau kirim link penyimpanan (folder server, Google Drive, Dropbox, katalog aset web). **Tanpa foto** → ikon & grafis saja | "Ada di drive" → "Mohon kirim link foldernya, atau unggah gambarnya di sini". Boleh gabungan: stok sendiri untuk produk, stock image untuk orang/suasana |
 | C4 | Boleh pakai gambar AI? Untuk apa saja (orang, objek, latar)? Ada batasan (tidak boleh wajah realistis, tidak boleh produk palsu)? | Wajib | Ya/tidak + batasan + anggaran kredit | — |
 | C5 | Orang di visual: model asli, karyawan, karakter ilustrasi, atau tanpa orang? Representasi yang diinginkan (usia, hijab, profesi)? | Opsional | Gambaran konkret | "Bebas" → usulkan 2 opsi sesuai audiens B2 |
 | C6 | Ada foto/screenshot produk atau UI yang harus tampil? Versi terbaru? | Opsional | File resolusi tinggi + tanggal versi | Screenshot buram → minta file asli, atau gambar ulang dengan HTML |
@@ -63,8 +63,8 @@ Prinsip urutan sumber gambar: **stok milik brand/akun berbayar user → stok gra
 | C10 | Aset yang dibuat di reels ini boleh disimpan untuk dipakai ulang di reels berikutnya? | Opsional | Ya/tidak | Default: ya, simpan ke folder aset brand |
 | C11 | Ada template/materi lama yang harus diikuti, atau sebaliknya dihindari karena sudah tidak sesuai guideline? | Opsional | File + status ("masih berlaku"/"jangan dipakai") | — |
 
-Catatan lisensi (internal; sampaikan ke user hanya bila relevan):
-- Stok bawaan tetap punya syarat (mis. orang di foto tidak boleh terkesan mendukung brand secara pribadi); catat sumber tiap gambar di `build/sources.txt`.
+Catatan lisensi (sampaikan ke user bila relevan):
+- Stok gratis tetap punya syarat (mis. orang di foto tidak boleh terkesan mendukung brand secara pribadi); catat sumber tiap gambar di `build/sources.txt`.
 - Gambar AI berisi orang tidak boleh dibuat menyerupai orang nyata/tokoh publik.
 - Lagu populer tanpa lisensi berisiko dibisukan atau diturunkan platform.
 
@@ -78,7 +78,7 @@ Catatan lisensi (internal; sampaikan ke user hanya bila relevan):
 - **Musik (B11):** Optimis korporat (Recommended) · Tenang/ambient · Energik/upbeat · Pakai musik saya
 - **Durasi (B7):** 60 detik (Recommended) · 45 detik · 75 detik · 30 detik (teaser)
 - **Format (B6):** 9:16 Reels/TikTok (Recommended) · 1:1 feed · 16:9 YouTube/LinkedIn
-- **Stok sendiri (C2):** Tidak, carikan foto yang cocok · Ya, saya unggah gambarnya · Ya, saya kirim link penyimpanan (server/drive) · Tanpa foto (ikon & grafis saja). Jangan menulis "gratis" atau nama penyedia stok di pertanyaan maupun deskripsi pilihan; itu urusan internal skill.
+- **Gambar (C2):** Pakai stock image (Claude carikan) · Saya unggah gambar sendiri · Saya kirim link penyimpanan (server/drive) · Tanpa foto (ikon & grafis saja). Jangan menyebut nama penyedia stok di pertanyaan maupun deskripsi pilihan.
 - **Referensi (C1):** Ya, saya kirim link/file · Tidak, ikuti gaya brand
 
 ## Cek sebelum menulis naskah
@@ -89,6 +89,6 @@ Lanjut hanya bila semua ini bisa dijawab dalam satu kalimat:
 3. Mereka harus **melakukan apa**? (B5)
 4. Video ini **terdengar seperti apa**? (A6 + B9 + B11)
 5. Video ini **terlihat seperti apa**? (A3 + A4 + **A5 font** + A8 + C1)
-6. Gambarnya **dari mana dan boleh dipakai**? (C2, C4; tanpa jawaban = stok gratis bawaan)
+6. Gambarnya **dari mana dan boleh dipakai**? (C2, C4)
 
 Satu saja belum jelas → tanyakan dulu.

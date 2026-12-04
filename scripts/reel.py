@@ -11,7 +11,7 @@
   update                     ambil adegan terbaru dari GitHub (git pull) dan perbarui katalog
   draft                      VO draft gratis (edge-tts; reel.json "voice": "ardi" | "gadis") dari vo.txt, hanya untuk cek timing
   words VO.mp3 [--timings J] hitung waktu tiap kata (timings ElevenLabs, atau whisper bila tanpa --timings)
-  stock "kata kunci" [--n 12]  cari & unduh foto stok berlisensi komersial -> stock/<kata>/01.jpg.. + sheet.jpg (tanpa browser)
+  stock "kata kunci" [--n 12] [--source pexels,pixabay,unsplash,openverse]  cari & unduh foto stok berlisensi komersial -> stock/<kata>/01.jpg.. + sheet.jpg (tanpa browser)
   removebg IN OUT            hapus latar foto di komputer sendiri lalu rapikan (--kind person|icon); sumber dicatat ke build/sources.txt
   cutout IN OUT              rapikan key visual transparan (--kind person|icon)
   build                      retime VO + musik + efek suara -> build/audio.*, siap preview
@@ -506,6 +506,7 @@ if __name__ == '__main__':
     ap.add_argument('--yes', action='store_true')
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--n', type=int, default=12)
+    ap.add_argument('--source', help='pexels,pixabay,unsplash,openverse (default: semua yang bisa)')
     A = ap.parse_args()
     PROJ = os.path.abspath(A.dir)
     if A.cmd == 'setup':
@@ -533,7 +534,7 @@ if __name__ == '__main__':
             words(A.arg or die('sebutkan file VO.'), A.timings)
         elif A.cmd == 'stock':
             import stock as STK
-            d, k, errs = STK.fetch(PROJ, A.arg or die('sebutkan kata kunci, mis. stock "indonesian woman smartphone"'), A.n)
+            d, k, errs = STK.fetch(PROJ, A.arg or die('sebutkan kata kunci, mis. stock "indonesian woman smartphone"'), A.n, A.source.split(',') if A.source else None)
             for e in errs:
                 print('  catatan:', e)
             if not k:

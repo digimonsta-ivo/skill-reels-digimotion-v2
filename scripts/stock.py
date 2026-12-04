@@ -3,7 +3,7 @@
 Sumber (berurutan):
   - Pexels / Pixabay / Unsplash bila kunci API ada di env (PEXELS_API_KEY, PIXABAY_API_KEY, UNSPLASH_ACCESS_KEY)
     atau di ~/.config/reels-digimotion/keys.json ({"pexels": "...", "pixabay": "...", "unsplash": "..."}).
-  - Openverse (tanpa kunci): hanya lisensi yang boleh komersial + dimodifikasi (CC0, PDM, CC BY, CC BY-SA).
+  - Openverse (tanpa kunci): hanya CC0 / domain publik (PDM), supaya tidak ada kewajiban atribusi.
 Setiap kandidat dicatat (sumber, lisensi, pembuat) supaya bisa ditulis ke build/sources.txt saat dipakai.
 """
 import json
@@ -62,7 +62,7 @@ def _unsplash(q, n, key):
 def _openverse(q, n):
     rs = []
     for page in (1, 2):                   # tanpa kunci: maks. 20 per halaman
-        u = ('https://api.openverse.org/v1/images/?q=' + urllib.parse.quote(q) + '&license_type=commercial,modification'
+        u = ('https://api.openverse.org/v1/images/?q=' + urllib.parse.quote(q) + '&license=cc0,pdm'
              f'&page_size=20&page={page}&mature=false')
         d = json.loads(_get(u))
         rs += d.get('results', [])
@@ -79,15 +79,24 @@ def _openverse(q, n):
     return out
 
 
-def search(q, n=12):
+API_SITES = ('pexels', 'pixabay', 'unsplash')
+
+
+def search(q, n=12, sources=None):
+    """sources: daftar penyedia yang dipilih user (pexels, pixabay, unsplash, openverse). None = semua yang bisa."""
     k, res, errs = _keys(), [], []
+    want = set(sources or (*API_SITES, 'openverse'))
+    for s_ in want - set(API_SITES) - {'openverse'}:
+        errs.append(f'{s_}: tidak punya API publik; cari lewat browser bawaan atau minta user mengunduh dan mengunggah fotonya')
     for name, fn in (('pexels', _pexels), ('pixabay', _pixabay), ('unsplash', _unsplash)):
-        if k.get(name) and len(res) < n:
+        if sources and name in want and not k.get(name):   # hanya bila penyedia diminta eksplisit
+            errs.append(f'{name}: belum ada kunci API (gratis). Simpan di ~/.config/reels-digimotion/keys.json, mis. {{"{name}": "KUNCI"}}')
+        if name in want and k.get(name) and len(res) < n:
             try:
                 res += fn(q, n, k[name])
             except Exception as e:
                 errs.append(f'{name}: {e}')
-    words = q.split()
+    words = q.split() if 'openverse' in want else []
     while len(res) < n and words:          # sedikit hasil: ulangi dengan kata kunci lebih umum (buang kata terakhir)
         try:
             seen = {r['url'] for r in res}
@@ -99,13 +108,13 @@ def search(q, n=12):
     return res[:n], errs
 
 
-def fetch(proj, q, n=12):
+def fetch(proj, q, n=12, sources=None):
     """Unduh kandidat ke stock/<slug>/01.jpg..; buat sheet.jpg bernomor dan candidates.json. Kembalikan (folder, jumlah, error)."""
     from PIL import Image, ImageDraw
     slug = re.sub(r'[^a-z0-9]+', '-', q.lower()).strip('-')[:40] or 'stok'
     d = os.path.join(proj, 'stock', slug)
     os.makedirs(d, exist_ok=True)
-    items, errs = search(q, n)
+    items, errs = search(q, n, sources)
     keep = []
     for it in items:
         f = os.path.join(d, f'{len(keep) + 1:02d}.jpg')

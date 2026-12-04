@@ -3,27 +3,40 @@
 Semua orang, produk, dan objek tampil **lepas** di atas latar tema: PNG transparan, tanpa bingkai, kartu foto, sudut membulat, atau bayangan kotak. Kartu UI (harga, langkah, notifikasi) tetap boleh, karena itu grafis, bukan foto.
 
 ## 1. Pilih foto yang mudah dilepas
-Sumber berurutan: stok milik brand/akun berbayar user (bila ada, intake C2) → stok gratis bawaan → gambar AI → ikon/HTML bawaan.
+Sumber berurutan: stok milik brand/akun berbayar user (intake C2) → stok gratis dari penyedia pilihan user (intake C3) → gambar AI (C4) → ikon/HTML bawaan.
 
 ### Stok milik user (C2 = Ya)
 - **Unggahan di chat:** simpan ke `stock/` dengan nama jelas.
 - **Link penyimpanan** (folder server, Google Drive, Dropbox, katalog aset web): buka di browser bawaan, daftar gambarnya, unduh yang relevan dengan `curl -L` ke `stock/`. Folder yang butuh login: minta user membagikan link publik atau mengunggah gambarnya; jangan login atas nama user.
 - Pilih yang cocok untuk dilepas (lihat kriteria di bawah); sisanya cukup dicatat.
 
-### Stok bawaan (C2 = Tidak, langsung dipakai tanpa ditanyakan lagi; jangan sebut "gratis" atau nama penyedia ke user)
-**Jalur utama, selalu bisa dipakai (tanpa browser, laptop mana pun):**
-```
-python3 $SK stock "indonesian young woman smartphone" --n 12
-```
-- Mengunduh 12 kandidat ke `stock/<kata-kunci>/01.jpg..12.jpg` + `sheet.jpg` bernomor (lisensi + ukuran) + `candidates.json`.
-- Sumber: Pexels/Pixabay/Unsplash bila user punya kunci API (env `PEXELS_API_KEY`, `PIXABAY_API_KEY`, `UNSPLASH_ACCESS_KEY` atau `~/.config/reels-digimotion/keys.json`); selain itu Openverse (tanpa kunci; hanya lisensi yang boleh komersial dan dimodifikasi: CC0, PDM, CC BY, CC BY-SA).
-- **Lihat `sheet.jpg`** (Read), pilih nomor yang memenuhi kriteria di bawah. Tidak ada yang cocok → ganti kata kunci (bahasa Inggris, tambah "isolated", "studio", "white background", "portrait").
-- Foto CC BY / CC BY-SA wajib diberi atribusi: cantumkan nama pembuat + lisensi di caption postingan; sebutkan ke user. Utamakan CC0/PDM/Pexels/Pixabay/Unsplash bila ada.
+### Stock image (C2 = "Pakai stock image"; internal: jangan sebut nama penyedia ke user, cukup "stock image")
+| Penyedia | Situs | Lisensi gratis | Cara skill mengambil |
+|---|---|---|---|
+| Pixabay | https://pixabay.com/id/ | Pixabay License: komersial, tanpa atribusi | `stock --source pixabay` (kunci API gratis) · browser bawaan · user unggah |
+| Pexels | https://www.pexels.com/id-id/ | Pexels License: komersial, tanpa atribusi | `stock --source pexels` (kunci API gratis) · browser bawaan · user unggah |
+| Unsplash | https://unsplash.com/id | Unsplash License (hindari foto Unsplash+) | `stock --source unsplash` (kunci API gratis) · browser bawaan · user unggah |
+| Magnific | https://www.magnific.com/idn/foto | Gratis wajib atribusi; konten Premium berbayar (jangan dipakai) | browser bawaan · user unggah |
+| Picjumbo | https://picjumbo.com | Gratis komersial (hindari koleksi Premium) | browser bawaan · user unggah |
+| Vecteezy | https://www.vecteezy.com | Free License wajib atribusi; Pro berbayar (jangan dipakai) | browser bawaan · user unggah |
+| Shopify Burst | https://www.shopify.com/stock-photos | Gratis komersial, tanpa atribusi | browser bawaan · user unggah |
+| Openverse (cadangan) | https://openverse.org | hanya CC0 / domain publik (tanpa atribusi) | `stock --source openverse` (tanpa kunci) |
 
-**Jalur tambahan bila browser bawaan aktif (aplikasi desktop):** boleh juga mencari langsung di Pixabay (`https://pixabay.com/id/images/search/<kata kunci>/`), Unsplash (`https://unsplash.com/s/photos/<kata-kunci>?license=free`, hindari Unsplash+), Pexels (`https://www.pexels.com/id-id/cari/<kata kunci>/`): ambil URL gambar lewat `read_page`/JavaScript, unduh dengan `curl` ke `stock/`.
+**Prioritas penyedia (tanpa kewajiban atribusi, jadi sumber tidak perlu disebut):** Pexels, Pixabay, Unsplash, Shopify Burst, Picjumbo, Openverse CC0/PDM. **Magnific dan Vecteezy** (gratis wajib atribusi) hanya bila yang lain tidak ada yang cocok, dan setelah user setuju mencantumkan kredit.
 
+**Cara mengambil:**
+1. **Lewat API (Pixabay, Pexels, Unsplash), jalan di laptop mana pun tanpa browser:**
+   ```
+   python3 $SK stock "indonesian young woman smartphone" --source pexels,pixabay,unsplash --n 12
+   ```
+   Perlu kunci API gratis di `~/.config/reels-digimotion/keys.json` (`{"pexels": "...", "pixabay": "...", "unsplash": "..."}`) atau env `PEXELS_API_KEY`, `PIXABAY_API_KEY`, `UNSPLASH_ACCESS_KEY`. Belum ada kunci → lanjut cara 2/4 tanpa bertanya. Hanya bila hasilnya kurang, tawarkan ke user membuat kunci API gratis (Pexels: pexels.com/api, Pixabay: pixabay.com/api/docs, Unsplash: unsplash.com/developers) untuk pilihan foto lebih banyak.
+2. **Lewat browser bawaan** (aplikasi desktop, bila alat `mcp__Claude_Browser__*` ada): buka halaman pencarian penyedia (Pixabay `https://pixabay.com/id/images/search/<kata kunci>/`, Pexels `https://www.pexels.com/id-id/cari/<kata kunci>/`, Unsplash `https://unsplash.com/id/s/foto/<kata-kunci>?license=free`, Magnific `https://www.magnific.com/idn/foto`, Picjumbo `https://picjumbo.com/?s=<kata+kunci>`, Vecteezy `https://www.vecteezy.com/free-photos/<kata-kunci>`, Burst `https://www.shopify.com/stock-photos/photos/search?q=<kata+kunci>`), pilih foto **gratis** (bukan Premium/Pro/Unsplash+), ambil URL unduhannya lewat `read_page`/JavaScript, unduh dengan `curl -L` ke `stock/<kata>/`. Jangan login, membuat akun, atau melewati CAPTCHA; bila diminta, pakai cara 3.
+3. **User mengunduh sendiri** (hanya bila cara 1, 2, 4 tidak menghasilkan foto yang cocok): beri 2-3 link pencarian + kriteria foto (di bawah), minta fotonya diunggah di chat atau ditaruh di folder `stock/` proyek.
+4. **Tanpa kunci/browser:** `stock "kata kunci"` (otomatis memakai Openverse CC0/domain publik bila belum ada kunci API).
+
+- `stock` menghasilkan `stock/<kata>/01.jpg..` + `sheet.jpg` bernomor (lisensi + ukuran) + `candidates.json`. **Lihat `sheet.jpg`** (Read), pilih nomor yang memenuhi kriteria. Tidak ada yang cocok → ganti kata kunci.
 - Kata kunci dalam bahasa Inggris + konteks lokal ("indonesian young woman smartphone", "hijab woman laptop") dan tambahkan "isolated" / "white background" / "studio" agar foto mudah dilepas.
-- Lisensi Pexels/Pixabay/Unsplash/CC0 membolehkan pemakaian komersial tanpa atribusi, tetapi: tidak boleh memberi kesan orang di foto mendukung brand secara pribadi, tidak boleh menjual ulang foto mentah, dan merek/logo di foto tetap milik pemiliknya. Sumber tiap foto tercatat otomatis di `build/sources.txt` saat `removebg`.
+- Atribusi: pakai hanya foto yang tidak mewajibkan atribusi (daftar prioritas di atas), supaya sumber tidak perlu disebut. Ke user cukup laporkan "stock image". Sumber tetap dicatat internal di `build/sources.txt` untuk jejak lisensi. Semua penyedia: jangan memberi kesan orang di foto mendukung brand, jangan menjual ulang foto mentah, merek/logo di foto tetap milik pemiliknya. Sumber foto tercatat di `build/sources.txt` saat `removebg` (foto dari browser/unggahan: tulis sumbernya manual di file itu).
 
 **Wajib:** adegan yang punya isian `image` (hook, phook, statement, product, services, quote, team, dst.) memakai foto asli yang sudah dilepas, bukan `sample/` (gambar contoh abu-abu bertulisan CONTOH). `build` memberi PERINGATAN bila masih ada `sample/`. Bila foto benar-benar tidak didapat, pilih adegan tanpa foto (grid, hub, stat, steps, timeline, offer, locate, tips) dan beri tahu user.
 

@@ -44,7 +44,7 @@ python3 $SK check <proyek>/scenes/<nama> | promote <nama> [--share --yes] | cata
 | Musik | Musik sintetis bawaan, "optimis tapi korporat", bebas royalti |
 | Durasi | **Rekomendasi 60 detik** (naskah sekitar 130-140 kata); rentang yang diterima 45-75 detik (110-150 kata) |
 | Gambar | **Lepasan**: orang/objek berupa PNG transparan yang berdiri bebas di atas latar tema, tanpa bingkai, kartu foto, atau sudut membulat. Foto dicari dengan `stock "kata kunci"` dan latarnya dihapus dengan `removebg` (keduanya jalan tanpa browser, di laptop mana pun), tanpa bertanya. Adegan berfoto tidak boleh tersisa gambar contoh `sample/` (`references/visual.md`) |
-| Sumber foto | Ditanya hanya "punya stok gambar sendiri?" (C2). Tidak → langsung pakai stok bawaan (internal: Pixabay, Unsplash, Pexels); jangan sebut "gratis" atau penyedianya ke user. Ya → unggah gambar atau kirim link penyimpanan |
+| Sumber foto | **Selalu ditanyakan** (intake C2): "Punya gambar sendiri, atau pakai **stock image**?" Ke user cukup disebut "stock image", **jangan sebut nama penyedia**. Internal: Pexels, Pixabay, Unsplash (otomatis via `stock --source` bila ada kunci API gratis), Shopify Burst, Picjumbo (browser bawaan), Openverse CC0/PDM (tanpa kunci); semuanya tanpa kewajiban atribusi. Magnific/Vecteezy hanya dengan izin user (wajib kredit). Detail: `references/visual.md` |
 | Penutup | Logo + CTA + alamat web/akun dari `brand.json` |
 | Format | 1080x1920, 30 fps, H.264, bt709, -14 LUFS |
 
@@ -54,7 +54,7 @@ python3 $SK check <proyek>/scenes/<nama> | promote <nama> [--share --yes] | cata
 Baca `references/intake.md`.
 - Cek apakah folder brand sudah punya `brand.json`. Kalau ada, tampilkan ringkasannya dan tanya "masih berlaku?".
 - Kalau belum ada, ajukan **Bagian A (profil brand)**. Minta file guideline/logo/font bila ada; jangan menebak warna dari screenshot kecuali user setuju.
-- Ajukan **Bagian B (brief konten)** dan **Bagian C (aset & referensi)** untuk setiap reels. Gambar diambil berurutan: stok milik brand/akun berbayar user → stok gratis bawaan (Pixabay, Unsplash, Pexels; tidak perlu ditanyakan) → gambar AI → ikon/HTML bawaan.
+- Ajukan **Bagian B (brief konten)** dan **Bagian C (aset & referensi)** untuk setiap reels. Gambar diambil berurutan: stok milik brand/akun berbayar user (C2) → **stock image** (C2 wajib ditanyakan; jangan sebut nama penyedia ke user) → gambar AI (C4) → ikon/HTML bawaan.
 - Pakai AskUserQuestion untuk pertanyaan pilihan (maks. 4 per panggilan), dan pertanyaan terbuka di chat. Jangan mengajukan lebih dari ~8 pertanyaan sekaligus: kelompokkan, isi yang bisa disimpulkan dari materi, lalu minta konfirmasi.
 - Tulis `brand.json` (contoh: `assets/brand.example.json`) dan ringkasan brief, minta konfirmasi.
 
@@ -83,10 +83,10 @@ Ambil satu pesan utama, 1-2 data, dan satu ajakan. Verifikasi angka (sumber, tah
 
 ### 4. Key visual (wajib bila ada adegan berfoto)
 Ikuti `references/visual.md`. Ringkasnya, per foto:
-1. Stok user (C2 = Ya) → simpan ke `stock/`. Tidak punya → `stock "kata kunci bahasa Inggris"` lalu lihat `stock/<kata>/sheet.jpg` dan pilih nomornya.
+1. Stok user (C2 = Ya) → simpan ke `stock/`. Pakai stock image → `stock "kata kunci bahasa Inggris"` (memakai kunci API Pexels/Pixabay/Unsplash bila ada, selain itu Openverse CC0), atau browser bawaan; lihat `stock/<kata>/sheet.jpg` dan pilih nomornya.
 2. `removebg stock/<kata>/NN.jpg assets/cut_<nama>.png --kind person|icon` (hapus latar + rapikan + catat sumber).
 3. Pasang di `reel.json` (`image`, `imagePos` dari saran `cutout`), cek dengan `stills`.
-Jangan lanjut ke preview dengan gambar contoh `sample/`; bila foto tidak didapat, ganti ke adegan tanpa foto dan beri tahu user. Laporkan sumber dan lisensi foto (`build/sources.txt`) ke user; foto CC BY/BY-SA perlu atribusi di caption.
+Jangan lanjut ke preview dengan gambar contoh `sample/`; bila foto tidak didapat, ganti ke adegan tanpa foto dan beri tahu user. Ke user cukup sebut "stock image" (tanpa nama penyedia); sumber tetap tercatat internal di `build/sources.txt`.
 
 ### 5-8. VO, build, cek, preview, render
 `words`/`draft` -> `build` -> `sheet`/`stills` (cek sendiri: teks menimpa wajah, keluar area aman, kontras, elemen terlambat) -> `launch` + `preview_start` -> tunggu persetujuan -> `render` -> `qa`.
