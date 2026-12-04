@@ -140,7 +140,7 @@ function start() {
   const fail = e => { window.REEL_ERROR = String(e.message || e); document.body.insertAdjacentHTML('beforeend', `<div id="err"></div>`); $('#err').textContent = 'Ada yang perlu diperbaiki di reel.json:\n\n' + window.REEL_ERROR; };
   try { build(); } catch (e) { return fail(e); }
   const img = $$('img').filter(i => i.getAttribute('src')).map(i => EXPORT ? i.decode().catch(() => { throw new Error('Gambar tidak ditemukan: ' + i.getAttribute('src')); }) : (i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
-  Promise.all([document.fonts.load('800 20px RS'), document.fonts.load('500 20px RS'), ...img]).then(() => {
+  Promise.all([document.fonts.load(`${(BRAND.fonts || {}).wh || 800} 20px RH`), document.fonts.load(`${(BRAND.fonts || {}).wb || 500} 20px RS`), ...img]).then(() => {
     fitText(); render(0); window.EVENTS = EV; window.SCENE_T = SC.map(s => ({ name: s.c.name || s.c.type, t: s.T, energy: s.c.energy === undefined ? 1.5 : s.c.energy })); window.READY = true; if (!EXPORT) player();
   }).catch(fail);
 }

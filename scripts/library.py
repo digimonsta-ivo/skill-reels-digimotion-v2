@@ -62,12 +62,12 @@ def palette(B):
 
 
 # ------------------------------------------------------------------ logo
-def text_logo(name, ink, accent, font_file):
+def text_logo(name, ink, accent, font_file, weight=800):
     """Lockup sementara (tanpa logo resmi): nama brand dengan Rethink Sans tertanam di SVG."""
     f64 = base64.b64encode(open(font_file, 'rb').read()).decode()
     w = max(300, int(len(name) * 36 + 90))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 110" width="{w}" height="110"><style>@font-face{{font-family:L;src:url(data:font/ttf;base64,{f64})}}</style>'
-            f'<rect x="0" y="22" width="66" height="66" rx="20" fill="{accent}"/><text x="88" y="78" font-family="L" font-weight="800" font-size="62" letter-spacing="-1.5" fill="{ink}">{name}</text></svg>')
+            f'<rect x="0" y="22" width="66" height="66" rx="20" fill="{accent}"/><text x="88" y="78" font-family="L" font-weight="{weight}" font-size="62" letter-spacing="-1.5" fill="{ink}">{name}</text></svg>')
 
 
 def brand_assets(proj, B):
@@ -84,15 +84,39 @@ def brand_assets(proj, B):
             out[key] = v
         else:
             f = os.path.join(d, f'logo_{key}_auto.svg')
-            open(f, 'w').write(text_logo(B.get('short_name') or B.get('name', 'Brand'), ink, acc, os.path.join(proj, font)))
+            open(f, 'w').write(text_logo(B.get('short_name') or B.get('name', 'Brand'), ink, acc, os.path.join(proj, font), font_roles(B)['heading']['weight']))
             out[key] = os.path.relpath(f, proj)
     return out
 
 
-def font_path(proj, B):
-    f = (B.get('font') or {}).get('file')
-    if f and os.path.exists(os.path.join(proj, f)):
-        return f
+DEF_FONT = 'Rethink Sans'
+DEF_W = dict(heading=800, body=500)
+
+
+def font_roles(B):
+    """Normalisasi brand.json "font" menjadi dua peran: heading (judul, angka, tombol) dan body (isi).
+    Bentuk yang diterima:
+      "font": "Poppins"                                   -> keduanya Poppins
+      "font": {"name": "Poppins", "file": "x.ttf"}        -> keduanya (format lama)
+      "font": {"heading": "Bebas Neue", "body": {"name": "Inter", "weight": 400}}
+    Tiap peran: name, file (TTF/OTF/WOFF2, variable atau satu ketebalan), files {"700": "a.ttf", ...},
+    weight (heading 800, body 500), tracking (heading, em; default -.02)."""
+    F = B.get('font') or {}
+    if isinstance(F, str):
+        F = dict(name=F)
+    out = {}
+    for r in ('heading', 'body'):
+        v = F.get(r, F if not ('heading' in F or 'body' in F) else (F.get('heading') or F.get('body') or {}))
+        if isinstance(v, str):
+            v = dict(name=v)
+        v = {k: x for k, x in dict(v).items() if k in ('name', 'file', 'files', 'weight', 'tracking')}
+        v.setdefault('name', DEF_FONT)
+        v['weight'] = int(v.get('weight') or DEF_W[r])
+        out[r] = v
+    return out
+
+
+def _bundled(proj):
     dst = os.path.join(proj, 'assets', 'RethinkSans.ttf')
     if not os.path.exists(dst):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -100,7 +124,81 @@ def font_path(proj, B):
     return 'assets/RethinkSans.ttf'
 
 
-# ------------------------------------------------------------------ tema
+def google_font(proj, name, weights):
+    """Unduh Google Font (lisensi OFL/Apache, bebas komersial) ke assets/fonts/. Hasil {berat: path} atau {} bila gagal.
+    User-Agent polos membuat Google mengirim TTF utuh (bukan woff2 per subset)."""
+    import urllib.request, urllib.parse
+    slug = re.sub(r'\W+', '', name)
+    d = os.path.join(proj, 'assets', 'fonts'); os.makedirs(d, exist_ok=True)
+    got = {}
+    for w in sorted(set(weights)):
+        f = os.path.join(d, f'{slug}-{w}.ttf')
+        if os.path.exists(f):
+            got[w] = os.path.relpath(f, proj); continue
+        q = urllib.parse.quote(name)
+        for url in (f'https://fonts.googleapis.com/css2?family={q}:wght@{w}', f'https://fonts.googleapis.com/css2?family={q}' if w == max(weights) else None):
+            if not url:
+                continue
+            try:
+                css = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'reels-digimotion'}), timeout=20).read().decode()
+                src = re.search(r'url\((https://[^)]+)\)', css).group(1)
+                open(f, 'wb').write(urllib.request.urlopen(src, timeout=30).read())
+                got[w] = os.path.relpath(f, proj); break
+            except Exception:
+                continue
+    return got
+
+
+def font_files(proj, B):
+    """Per peran: daftar (path, rentang-berat CSS) yang siap ditulis jadi @font-face, plus nama yang akhirnya dipakai."""
+    R = font_roles(B); res = {}
+    for r, v in R.items():
+        faces = []
+        if v.get('files'):
+            faces = [(f, f'{int(w)}') for w, f in v['files'].items() if os.path.exists(os.path.join(proj, f))]
+        if not faces and v.get('file') and os.path.exists(os.path.join(proj, v['file'])):
+            faces = [(v['file'], '100 900')]
+        if not faces and v['name'].lower() != DEF_FONT.lower():
+            ws = [v['weight']] if r == 'heading' else [v['weight'], min(900, v['weight'] + 200)]
+            g = google_font(proj, v['name'], ws)
+            faces = [(f, str(w)) for w, f in g.items()]
+            if len(faces) == 1:
+                faces = [(faces[0][0], '100 900')]
+            if not faces:
+                print(f'Peringatan: font "{v["name"]}" ({r}) tidak ditemukan sebagai file atau Google Font; pakai {DEF_FONT}.', file=sys.stderr)
+        used = v['name'] if faces else DEF_FONT
+        if not faces:
+            faces = [(_bundled(proj), '100 900')]
+        res[r] = dict(faces=faces, name=used, weight=v['weight'], tracking=v.get('tracking'))
+    return res
+
+
+def font_path(proj, B):
+    """File font untuk lockup logo teks: font headline."""
+    return font_files(proj, B)['heading']['faces'][-1][0]
+
+
+def font_css(FF):
+    """RH = font headline, RS = font isi (nama RS dipertahankan supaya adegan lama tetap jalan)."""
+    css = ''
+    for fam, r in (('RH', 'heading'), ('RS', 'body')):
+        for f, w in FF[r]['faces']:
+            css += f'@font-face{{font-family:{fam};src:url(../{f});font-weight:{w}}}\n'
+    tr = FF['heading']['tracking']
+    css += (f':root{{--fh:RH,RS,sans-serif;--fb:RS,sans-serif;--wh:{FF["heading"]["weight"]};--wb:{FF["body"]["weight"]}'
+            + (f';--th:{tr}em' if tr is not None else '') + '}\n')
+    return css
+
+
+HEAVY = re.compile(r'font-weight:\s*(700|800|900)\b')
+MED = re.compile(r'font-weight:\s*500\b')
+
+
+def font_roles_css(txt):
+    """Adegan cukup menulis berat biasa: 700-900 = font headline, 500 = font isi. Diterjemahkan saat bundle."""
+    return MED.sub('font-weight:var(--wb)', HEAVY.sub('font-family:var(--fh);font-weight:var(--wh)', txt))
+
+
 def blobs(kind, c1, c2, pal, acc, strength=1.0):
     """Mesh gradient berlapis (gaya SAMA): 4-5 cahaya besar berwarna kontras yang bergerak pelan.
     kind: dark | light | bright | cover. strength: 1 = kaya (default), .6 = lembut, 0 = datar."""
@@ -165,6 +263,24 @@ def motif_cfg(proj, B):
 
 
 # ------------------------------------------------------------------ bundel
+def copy_fonts(B, bdir, proj, rel):
+    """Salin file font brand (format lama, per peran, atau files per berat) ke proyek; path di B ikut diganti."""
+    F = B.get('font')
+    if not isinstance(F, dict):
+        return
+    def cp(f):
+        if f and os.path.exists(os.path.join(bdir, f)):
+            os.makedirs(os.path.join(proj, rel), exist_ok=True)
+            shutil.copy(os.path.join(bdir, f), os.path.join(proj, rel, os.path.basename(f)))
+            return rel + '/' + os.path.basename(f)
+        return None
+    for v in [F] + [F[r] for r in ('heading', 'body') if isinstance(F.get(r), dict)]:
+        if v.get('file'):
+            v['file'] = cp(v['file'])
+        if isinstance(v.get('files'), dict):
+            v['files'] = {w: x for w, x in ((w, cp(f)) for w, f in v['files'].items()) if x}
+
+
 def scene_dirs(proj=None):
     """Pustaka skill, lalu adegan proyek (scenes/<nama>/) yang menimpa nama sama."""
     D = {}
@@ -186,13 +302,13 @@ def bundle(proj):
         shutil.copy(os.path.join(ENGINE, f), os.path.join(proj, f))
     os.makedirs(os.path.join(proj, 'build'), exist_ok=True)
     pal = palette(B)
-    font = font_path(proj, B)
+    FF = font_files(proj, B)
     logos = brand_assets(proj, B)
-    css = f'@font-face{{font-family:RS;src:url(../{font});font-weight:100 900}}\n:root{{' + ';'.join(f'--{k}:{v}' for k, v in pal.items()) + '}\n'
+    css = font_css(FF) + ':root{' + ';'.join(f'--{k}:{v}' for k, v in pal.items()) + '}\n'
     if B.get('logo_width'):
         css += f':root{{--logo-w:{int(B["logo_width"])}px}}\n'
     open(os.path.join(proj, 'build', 'brand.css'), 'w').write(css)
-    BR = dict(name=B.get('name', ''), motif=motif_cfg(proj, B), grain=B.get('grain', True) is not False, logo=logos, themes=themes(B, pal, logos), palette=pal)
+    BR = dict(name=B.get('name', ''), fonts=dict(heading=FF['heading']['name'], body=FF['body']['name'], wh=FF['heading']['weight'], wb=FF['body']['weight']), motif=motif_cfg(proj, B), grain=B.get('grain', True) is not False, logo=logos, themes=themes(B, pal, logos), palette=pal)
     open(os.path.join(proj, 'build', 'brand.js'), 'w').write('window.BRAND=' + json.dumps(BR, ensure_ascii=False) + ';')
     D = scene_dirs(proj)
     js = [open(os.path.join(LIB, '_core.js')).read()]
@@ -201,8 +317,8 @@ def bundle(proj):
         js.append(open(os.path.join(d, 'scene.js')).read())
         if os.path.exists(os.path.join(d, 'scene.css')):
             cs.append(open(os.path.join(d, 'scene.css')).read())
-    open(os.path.join(proj, 'build', 'scenes.js'), 'w').write('\n'.join(js))
-    open(os.path.join(proj, 'build', 'scenes.css'), 'w').write('\n'.join(cs))
+    open(os.path.join(proj, 'build', 'scenes.js'), 'w').write(font_roles_css('\n'.join(js)))
+    open(os.path.join(proj, 'build', 'scenes.css'), 'w').write(font_roles_css('\n'.join(cs)))
     local = [n for n, d in D.items() if d.startswith(os.path.join(proj, 'scenes'))]
     return dict(scenes=len(D), local=local)
 
@@ -299,12 +415,7 @@ def gallery(proj, brand=None, only=None, D=5.0):
             os.makedirs(os.path.join(proj, 'assets', 'brand'), exist_ok=True)
             shutil.copy(os.path.join(bdir, v), os.path.join(proj, dst))
             B['logo'][k] = dst
-    f = (B.get('font') or {}).get('file')
-    if f and os.path.exists(os.path.join(bdir, f)):
-        shutil.copy(os.path.join(bdir, f), os.path.join(proj, 'assets', os.path.basename(f)))
-        B['font']['file'] = 'assets/' + os.path.basename(f)
-    elif f:
-        B['font']['file'] = None
+    copy_fonts(B, bdir, proj, 'assets/brand')
     json.dump(B, open(os.path.join(proj, 'brand.json'), 'w'), ensure_ascii=False, indent=1)
     shutil.copytree(os.path.join(ENGINE, 'sample'), os.path.join(proj, 'sample'), dirs_exist_ok=True)
     info = bundle(proj)

@@ -96,10 +96,7 @@ def new(folder, brand):
     if mi and os.path.exists(os.path.join(bdir, mi)):
         shutil.copy(os.path.join(bdir, mi), os.path.join(dst, 'assets', 'brand', os.path.basename(mi)))
         B['motif_image'] = 'assets/brand/' + os.path.basename(mi)
-    f = (B.get('font') or {}).get('file')
-    if f and os.path.exists(os.path.join(bdir, f)):
-        shutil.copy(os.path.join(bdir, f), os.path.join(dst, 'assets', 'brand', os.path.basename(f)))
-        B['font']['file'] = 'assets/brand/' + os.path.basename(f)
+    LIBR.copy_fonts(B, bdir, dst, 'assets/brand')
     json.dump(B, open(os.path.join(dst, 'brand.json'), 'w'), ensure_ascii=False, indent=1)
     open(os.path.join(dst, 'vo.txt'), 'w').write('Tulis naskah VO di sini, persis seperti yang diucapkan.\n')
     end = dict(type='end', name='Penutup', theme='cover', start='Tulis', lines=['Ajakan', '*di sini.*'], cta=(B.get('cta') or {}).get('text', 'Hubungi kami'), ctaAt='Tulis', url=(B.get('cta') or {}).get('url', ''), urlAt='Tulis')

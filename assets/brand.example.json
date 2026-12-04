@@ -25,9 +25,17 @@
     "forbidden": []
   },
   "font": {
-    "name": "Rethink Sans",
-    "file": null,
-    "fallback": "Rethink Sans (Google Fonts)"
+    "heading": {
+      "name": "Rethink Sans",
+      "weight": 800,
+      "tracking": -0.02,
+      "file": null
+    },
+    "body": {
+      "name": "Rethink Sans",
+      "weight": 500,
+      "file": null
+    }
   },
   "logo": {
     "color": "assets/logo_color.png",

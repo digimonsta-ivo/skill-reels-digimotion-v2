@@ -36,7 +36,7 @@ python3 $SK check <proyek>/scenes/<nama> | promote <nama> [--share --yes] | cata
 | Subtitle | Tidak ada; teks layar berupa judul/poin ringkas |
 | VO | Sesuai intake B8b: file VO sendiri, generate sendiri (ElevenLabs/Google AI Studio/lainnya), atau Creative Claw. **Tidak ada → suara bawaan** (edge-tts Ardi/Gadis, gratis). Detail: `references/vo.md` |
 | Tempo | `"tempo": "auto"` (tidak tergesa, tidak lambat) |
-| Font | **Rethink Sans** (Google Fonts, lisensi OFL, bebas komersial; file `engine/assets/RethinkSans.ttf`). Dipakai bila brand tidak punya font, file/lisensinya tidak ada, atau brand tidak punya identitas (mis. komunitas/dusun). Font brand yang berlisensi tetap didahulukan |
+| Font | **Rethink Sans family** (Google Fonts, OFL, bebas komersial; variable 400–800, file `engine/assets/RethinkSans.ttf`): **headline ExtraBold 800** (tracking -0,02em), **isi Medium 500**, label/tombol SemiBold 600. Pilihan lain lewat `brand.json` `"font"`: satu font untuk semua, atau **font berbeda untuk headline dan isi** (file brand sendiri atau nama Google Font apa pun, diunduh otomatis saat build). Lihat bagian Font di bawah |
 | Latar | **Kaya (gaya SAMA)**: mesh gradient 4-5 cahaya berwarna kontras yang bergerak pelan + motif kotak membulat berputar + tekstur grain halus. Dibuat otomatis dari palet. Atur di `brand.json`: `"background": "rich"` (default) / `"soft"` / `"flat"`, `"motif": false`, `"grain": false`; tema khusus boleh punya `blobs` sendiri |
 | Motif latar | `"motif": "squares"` (kotak membulat berputar, default) atau **`"logo"`: elemen/simbol logo brand sendiri** (`logo.mark` atau `motif_image`, PNG transparan/SVG) sebagai siluet sangat tipis (opacity .05 gelap / .035 terang), komposisinya bergantian per adegan: potongan raksasa di sudut, pola kecil berulang, trio melayang. Simbol putih di dalam kotak berwarna: `"motif_mask": "luminance"`. Tidak diputar kecuali `"motif_spin": true` (banyak guideline melarang logo diputar). Lihat `references/visual.md` |
 | Musik | Musik sintetis bawaan, "optimis tapi korporat", bebas royalti |
@@ -95,7 +95,16 @@ Untuk tiap adegan khusus yang dipakai di reels yang disetujui:
 Tambahan untuk brand umum:
 - Jangan memakai warna di luar palet kecuali netral (putih, hitam, abu). Adegan memakai variabel warna, jadi cukup atur `brand.json.colors`.
 - Logo: `logo.light` di latar gelap, `logo.color`/`logo.dark` di latar terang; patuhi `logo.rules`. Tanpa logo → lockup teks sementara dibuat otomatis (Rethink Sans), sebutkan ke user.
-- Font: pakai `font.file` bila ada lisensinya. Bila tidak ada: pakai Google Font yang mirip bila guideline menyebut font tertentu (beri tahu user); selain itu pakai default **Rethink Sans**. Lockup logo sementara juga memakai Rethink Sans.
+- Font (intake A5): tiga pilihan untuk user.
+  1. **Bawaan**: Rethink Sans family (headline 800, isi 500). Tidak perlu diisi.
+  2. **Satu font lain** untuk semua: `"font": "Poppins"` (nama Google Font) atau `"font": {"name": "Brand Sans", "file": "fonts/BrandSans.ttf"}`.
+  3. **Kombinasi** headline + isi, masing-masing bebas (file sendiri atau Google Font):
+     `"font": {"heading": {"name": "Playfair Display", "weight": 800, "tracking": -0.01}, "body": {"name": "Inter", "weight": 400}}`.
+     Per peran: `name`, `file` (TTF/OTF/WOFF2, variable atau satu ketebalan), `files` (`{"500": "a.ttf", "800": "b.ttf"}`), `weight` (default headline 800 / isi 500), `tracking` (headline, em).
+  - Peran **headline** dipakai untuk judul, angka besar, tombol, nama di kartu; **isi** untuk teks penjelas/label kecil. Di adegan cukup tulis `font-weight` biasa: 700–900 otomatis jadi font headline, 500 jadi berat isi (diterjemahkan saat build).
+  - Google Font diunduh ke `assets/fonts/` saat build (lisensi OFL/Apache, aman komersial). Font berbayar hanya bila user punya file dan lisensinya; bila tidak, sarankan Google Font yang mirip dan beri tahu user. Nama tidak ditemukan → kembali ke Rethink Sans dengan peringatan.
+  - Saran kombinasi bila user minta dipilihkan: Rethink Sans 800 + Rethink Sans 500 (bawaan, modern), Plus Jakarta Sans 800 + Inter 400 (korporat), Playfair Display 800 + Inter 400 (elegan/kuliner), Bricolage Grotesque 800 + DM Sans 400 (kreatif), Bebas Neue + Rethink Sans 500 (event/olahraga, judul huruf kapital).
+  - Lockup logo sementara memakai font headline.
 - Gambar: ikuti `references/visual.md`. Foto (aset brand, stok, atau AI) dihapus latarnya dulu, dirapikan dengan `cutout`, lalu ditaruh lepas di adegan. Foto persegi di dalam bingkai/kartu tidak dipakai, kecuali user memintanya untuk adegan tertentu (mis. screenshot UI asli).
 - Pantangan di `brand.json.donts` dicek ulang saat self-check (langkah 6).
 

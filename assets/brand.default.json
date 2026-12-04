@@ -2,8 +2,34 @@
   "name": "Brand Contoh",
   "short_name": "Contoh",
   "address": "Anda",
-  "colors": { "primary": "#2f6bff", "dark": "#0d1b3d", "secondary": ["#00b3a4", "#7fe0d6"], "soft": ["#dfe9ff", "#d9f6f2", "#ffe3ec", "#ffd59e", "#ffe680"] },
-  "font": { "name": "Rethink Sans", "file": null },
+  "colors": {
+    "primary": "#2f6bff",
+    "dark": "#0d1b3d",
+    "secondary": [
+      "#00b3a4",
+      "#7fe0d6"
+    ],
+    "soft": [
+      "#dfe9ff",
+      "#d9f6f2",
+      "#ffe3ec",
+      "#ffd59e",
+      "#ffe680"
+    ]
+  },
+  "font": {
+    "heading": {
+      "name": "Rethink Sans",
+      "weight": 800
+    },
+    "body": {
+      "name": "Rethink Sans",
+      "weight": 500
+    }
+  },
   "logo": {},
-  "cta": { "text": "Hubungi kami", "url": "contoh.com" }
+  "cta": {
+    "text": "Hubungi kami",
+    "url": "contoh.com"
+  }
 }

@@ -24,3 +24,6 @@ Adegan adalah JavaScript yang dijalankan di komputer setiap pengguna. Pemeriksaa
 
 ## Lisensi
 Dengan mengirim Pull Request, Anda setuju kontribusi dirilis di bawah lisensi MIT repo ini.
+
+## Font di adegan
+Jangan menulis nama font. Pakai `font-weight` biasa: 700–900 = font headline brand, 500 = berat isi brand, 600 = isi tebal. Build menerjemahkannya ke `var(--fh)`/`var(--wh)`/`var(--wb)`, jadi adegan ikut font pilihan tiap pengguna.
